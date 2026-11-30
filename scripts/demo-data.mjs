@@ -24,7 +24,7 @@ export const ordens = [
   { id: 104, cliente_id: 2, mecanico_id: 1, status: 'Aguardando Peça', data: dia(2), veiculo: 'Onix 2020', placa: 'DEM0A04', servico: 'Troca de embreagem', valor: 1800, valor_pago: 500, status_pagamento: 'Parcial' },
   { id: 103, cliente_id: 3, mecanico_id: 1, status: 'Aguardando', data: dia(2), veiculo: 'HB20 2019', placa: 'DEM0A03', servico: 'Revisão 40 mil km', valor: 690, valor_pago: 0, status_pagamento: 'Pendente' },
   { id: 102, cliente_id: 1, mecanico_id: 1, status: 'Aguardando Pagamento', data: dia(5), veiculo: 'Gol 1.6 2015', placa: 'DEM0A05', servico: 'Alinhamento e balanceamento', valor: 180, valor_pago: 0, status_pagamento: 'Pendente' },
-  { id: 101, cliente_id: 2, mecanico_id: 1, status: 'Concluída', data: dia(15), veiculo: 'Onix 2020', placa: 'DEM0A04', servico: 'Troca de óleo e filtro', valor: 250, valor_pago: 250, status_pagamento: 'Pago' },
+  { id: 101, cliente_id: 2, status: 'Concluída', data: dia(15), hora: '09:30:00', veiculo: 'Onix 2020', placa: 'DEM0A04', servico: 'Troca de óleo e filtro', valor: 250, valor_pago: 250, status_pagamento: 'Pago' },
   { id: 100, cliente_id: 4, mecanico_id: 1, status: 'Concluída', data: dia(40), veiculo: 'Corolla 2018', placa: 'DEM0A06', servico: 'Troca de correia dentada', valor: 1200, valor_pago: 1200, status_pagamento: 'Pago' },
 ];
 
@@ -46,7 +46,7 @@ export const servicos = [
 ];
 
 export const agendamentos = [
-  { id: 1, cliente_id: 2, veiculo: 'Onix 2020', placa: 'DEM0A04', data_agendada: dia(-20), descricao: 'Próxima troca de óleo', status: 'Pendente' },
+  { id: 1, cliente_id: 2, veiculo: 'Onix 2020', placa: 'DEM0A04', data_agendada: dia(-20), servico: 'Próxima troca de óleo', status: 'Pendente' },
 ];
 
 export const recomendacoes_ia = [];

@@ -24,7 +24,8 @@
     if(page==='dev'){ this._renderDev(el); return; }
     const now=new Date();
     const curKey=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
-    const fatM=faturamentos.filter(f=>this._mkey(f.data)===curKey);
+    const recebidos=faturamentos.filter(f=>f.status==='Pago');
+    const fatM=recebidos.filter(f=>this._mkey(f.data)===curKey);
     const depM=despesas.filter(d=>this._mkey(d.data)===curKey);
     const rec=fatM.reduce((s,f)=>s+parseFloat(f.valor||0),0);
     const dep=depM.reduce((s,d)=>s+d.valor,0);
@@ -35,9 +36,9 @@
 
     if(page==='dashboard'){
       const osAb=ordens.filter(o=>o.status!=='Concluída').length;
-      const osRows=ordens.slice(0,6).map(o=>`<tr style="border-bottom:1px solid #F9F9F9;"><td style="${TD}color:#FFC107;font-weight:700;">#${o.id}</td><td style="${TD}color:#374151;font-weight:600;">${o.clientes?.nome||'—'}</td><td style="${TD}color:#9CA3AF;font-size:11px;">${o.veiculo||'—'}</td><td style="${TD}">${this._parseSrv(o.servico)}</td><td style="${TD}text-align:right;font-weight:700;">${this._fmt(o.valor)}</td><td style="padding:10px 16px;text-align:center;"><span style="${this._stStyle(o.status)}">${o.status}</span></td></tr>`).join('');
-      const m6=this._months6();const maxR=Math.max(...m6.map(m=>faturamentos.filter(f=>this._mkey(f.data)===m.key).reduce((s,f)=>s+parseFloat(f.valor||0),0)),1);
-      const bars=m6.map(m=>{const v=faturamentos.filter(f=>this._mkey(f.data)===m.key).reduce((s,f)=>s+parseFloat(f.valor||0),0);const h=Math.max(Math.round(v/maxR*100),v>0?6:2);return`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;"><div style="width:100%;flex:1;display:flex;align-items:flex-end;background:#F9FAFB;border-radius:4px;overflow:hidden;"><div style="width:100%;height:${h}%;background:${m.cur?'#FFC107':'#E5E7EB'};border-radius:4px 4px 0 0;"></div></div><span style="font-size:9px;color:${m.cur?'#FFC107':'#9CA3AF'};font-weight:${m.cur?'700':'400'};">${m.label}</span></div>`;}).join('');
+      const osRows=ordens.slice(0,6).map(o=>`<tr class="gm-os-recent-row" style="border-bottom:1px solid #F9F9F9;" onclick="window._garcia._abrirAtendimento(${Number(o.id)})"><td style="${TD}color:#FFC107;font-weight:700;"><button type="button" class="gm-os-inline-link" aria-label="Abrir OS ${Number(o.id)}" onclick="event.stopPropagation();window._garcia._abrirAtendimento(${Number(o.id)})">#${o.id} ↗</button></td><td style="${TD}color:#374151;font-weight:600;">${o.cliente_id?`<button type="button" class="gm-os-inline-link" onclick="event.stopPropagation();window._garcia._modalHistoricoCliente(${Number(o.cliente_id)})" aria-label="Abrir perfil de ${this._osEscape(o.clientes?.nome||'cliente')}">${this._osEscape(o.clientes?.nome||'—')}</button>`:'—'}</td><td style="${TD}color:#9CA3AF;font-size:11px;">${this._osEscape(o.veiculo||'—')}</td><td style="${TD}">${this._osEscape(this._parseSrv(o.servico))}</td><td style="${TD}text-align:right;font-weight:700;">${this._fmt(o.valor)}</td><td style="padding:10px 16px;text-align:center;"><span style="${this._stStyle(o.status)}">${this._osEscape(o.status)}</span></td></tr>`).join('');
+      const m6=this._months6();const maxR=Math.max(...m6.map(m=>recebidos.filter(f=>this._mkey(f.data)===m.key).reduce((s,f)=>s+parseFloat(f.valor||0),0)),1);
+      const bars=m6.map(m=>{const v=recebidos.filter(f=>this._mkey(f.data)===m.key).reduce((s,f)=>s+parseFloat(f.valor||0),0);const h=Math.max(Math.round(v/maxR*100),v>0?6:2);return`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;"><div style="width:100%;flex:1;display:flex;align-items:flex-end;background:#F9FAFB;border-radius:4px;overflow:hidden;"><div style="width:100%;height:${h}%;background:${m.cur?'#FFC107':'#E5E7EB'};border-radius:4px 4px 0 0;"></div></div><span style="font-size:9px;color:${m.cur?'#FFC107':'#9CA3AF'};font-weight:${m.cur?'700':'400'};">${m.label}</span></div>`;}).join('');
       const pix=fatM.filter(f=>f.forma==='Pix').reduce((s,f)=>s+parseFloat(f.valor||0),0);
       const car=fatM.filter(f=>f.forma==='Cartão').reduce((s,f)=>s+parseFloat(f.valor||0),0);
       const din=fatM.filter(f=>f.forma==='Dinheiro').reduce((s,f)=>s+parseFloat(f.valor||0),0);
@@ -77,7 +78,7 @@
     else if(page==='clientes'){
       const rows=clientes.map(c=>{
         const cOs=ordens.filter(o=>o.cliente_id===c.id);
-        const cFat=faturamentos.filter(f=>f.cliente_id===c.id);
+        const cFat=recebidos.filter(f=>f.cliente_id===c.id);
         const totalGasto=cFat.reduce((s,f)=>s+parseFloat(f.valor||0),0);
         const obs=this._getObs(c.id);
         const devido=this._devidoCliente(c.id);
@@ -256,15 +257,15 @@
 
     else if(page==='financeiro'){
       const m6=this._months6();
-      const maxF=Math.max(...m6.map(m=>{const r=faturamentos.filter(f=>this._mkey(f.data)===m.key).reduce((s,f)=>s+parseFloat(f.valor||0),0);const d=despesas.filter(d=>this._mkey(d.data)===m.key).reduce((s,d)=>s+d.valor,0);return Math.max(r,d);}),1);
+      const maxF=Math.max(...m6.map(m=>{const r=recebidos.filter(f=>this._mkey(f.data)===m.key).reduce((s,f)=>s+parseFloat(f.valor||0),0);const d=despesas.filter(d=>this._mkey(d.data)===m.key).reduce((s,d)=>s+d.valor,0);return Math.max(r,d);}),1);
       const bars=m6.map(m=>{
-        const r=faturamentos.filter(f=>this._mkey(f.data)===m.key).reduce((s,f)=>s+parseFloat(f.valor||0),0);
+        const r=recebidos.filter(f=>this._mkey(f.data)===m.key).reduce((s,f)=>s+parseFloat(f.valor||0),0);
         const d=despesas.filter(dx=>this._mkey(dx.data)===m.key).reduce((s,dx)=>s+dx.valor,0);
         const rh=Math.max(Math.round(r/maxF*100),r>0?5:2);const dh=Math.max(Math.round(d/maxF*100),d>0?5:2);
         return`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;"><div style="width:100%;flex:1;display:flex;align-items:flex-end;gap:3px;"><div style="flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;"><div style="width:100%;height:${rh}%;background:#10B981;border-radius:3px 3px 0 0;"></div></div><div style="flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;"><div style="width:100%;height:${dh}%;background:#EF4444;border-radius:3px 3px 0 0;"></div></div></div><span style="font-size:9px;color:${m.cur?'#FFC107':'#9CA3AF'};font-weight:${m.cur?'700':'400'};">${m.label}</span></div>`;
       }).join('');
       const tableRows=[...m6].reverse().map(m=>{
-        const r=faturamentos.filter(f=>this._mkey(f.data)===m.key).reduce((s,f)=>s+parseFloat(f.valor||0),0);
+        const r=recebidos.filter(f=>this._mkey(f.data)===m.key).reduce((s,f)=>s+parseFloat(f.valor||0),0);
         const d=despesas.filter(dx=>this._mkey(dx.data)===m.key).reduce((s,dx)=>s+dx.valor,0);
         const l=r-d;const mar=r>0?Math.round(l/r*100):0;
         return`<tr style="border-bottom:1px solid #F9F9F9;"><td style="${TD}font-weight:600;">${m.label} ${m.key.split('-')[0]}</td><td style="${TD}color:#10B981;font-weight:700;text-align:right;">${this._fmt(r)}</td><td style="${TD}color:#EF4444;font-weight:600;text-align:right;">${this._fmt(d)}</td><td style="${TD}text-align:right;"><span style="font-weight:700;color:${l>=0?'#10B981':'#EF4444'};">${this._fmt(l)}</span></td><td style="${TD}color:#9CA3AF;font-size:11px;text-align:right;">${mar}%</td></tr>`;
@@ -275,10 +276,10 @@
       const maiorTicket=[...srvStats].filter(s=>s.count>=1).sort((a,b)=>b.ticket-a.ticket)[0];
       const ticketMedioOS=ordens.length?ordens.reduce((s,o)=>s+parseFloat(o.valor||0),0)/ordens.length:0;
       const formaCount={};
-      faturamentos.forEach(f=>{ const k=f.forma||'—'; formaCount[k]=(formaCount[k]||0)+parseFloat(f.valor||0); });
+      recebidos.forEach(f=>{ const k=f.forma||'—'; formaCount[k]=(formaCount[k]||0)+parseFloat(f.valor||0); });
       const formaTop=Object.entries(formaCount).sort((a,b)=>b[1]-a[1])[0];
       const clienteRec={};
-      faturamentos.forEach(f=>{ if(!f.cliente_id)return; clienteRec[f.cliente_id]=(clienteRec[f.cliente_id]||0)+parseFloat(f.valor||0); });
+      recebidos.forEach(f=>{ if(!f.cliente_id)return; clienteRec[f.cliente_id]=(clienteRec[f.cliente_id]||0)+parseFloat(f.valor||0); });
       const topClientes=Object.entries(clienteRec).map(([cid,total])=>({nome:clientes.find(c=>c.id==cid)?.nome||'—',total})).sort((a,b)=>b.total-a.total).slice(0,5);
       const insightCard=(icon,label,val,sub)=>`<div style="background:#fff;border-radius:12px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.07);display:flex;align-items:flex-start;gap:12px;min-width:0;overflow:hidden;"><div style="width:42px;height:42px;background:#FFFBEB;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">${icon}</div><div style="min-width:0;flex:1;overflow:hidden;"><div style="font-size:9px;font-weight:700;color:#9CA3AF;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">${label}</div><div title="${String(val).replace(/"/g,'&quot;')}" style="font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;color:#111;line-height:1.3;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${val}</div><div style="font-size:10px;color:#9CA3AF;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${sub}</div></div></div>`;
       const topClientesRows=topClientes.map((c,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;${i<topClientes.length-1?'border-bottom:1px solid #F9F9F9;':''}"><div style="display:flex;align-items:center;gap:10px;"><div style="width:22px;height:22px;background:#FFFBEB;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#92400E;">${i+1}</div><span style="font-size:12px;font-weight:600;color:#374151;">${c.nome}</span></div><span style="font-size:12px;font-weight:700;color:#10B981;">${this._fmt(c.total)}</span></div>`).join('')||'<div style="text-align:center;color:#9CA3AF;font-size:12px;padding:16px;">Sem receitas registradas ainda</div>';
@@ -331,9 +332,9 @@
       const depCat=this._despesasPorCategoria();
       const totalDepAll=depCat.reduce((s,d)=>s+d.total,0)||1;
       const m12=this._monthsN(12);
-      const maxF12=Math.max(...m12.map(m=>{const r=faturamentos.filter(f=>this._mkey(f.data)===m.key).reduce((s,f)=>s+parseFloat(f.valor||0),0);const d=despesas.filter(dx=>this._mkey(dx.data)===m.key).reduce((s,dx)=>s+dx.valor,0);return Math.max(r,d);}),1);
+      const maxF12=Math.max(...m12.map(m=>{const r=recebidos.filter(f=>this._mkey(f.data)===m.key).reduce((s,f)=>s+parseFloat(f.valor||0),0);const d=despesas.filter(dx=>this._mkey(dx.data)===m.key).reduce((s,dx)=>s+dx.valor,0);return Math.max(r,d);}),1);
       const bars12=m12.map(m=>{
-        const r=faturamentos.filter(f=>this._mkey(f.data)===m.key).reduce((s,f)=>s+parseFloat(f.valor||0),0);
+        const r=recebidos.filter(f=>this._mkey(f.data)===m.key).reduce((s,f)=>s+parseFloat(f.valor||0),0);
         const d=despesas.filter(dx=>this._mkey(dx.data)===m.key).reduce((s,dx)=>s+dx.valor,0);
         const rh=Math.max(Math.round(r/maxF12*100),r>0?5:2);const dh=Math.max(Math.round(d/maxF12*100),d>0?5:2);
         return`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;min-width:0;"><div style="width:100%;flex:1;display:flex;align-items:flex-end;gap:2px;"><div style="flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;"><div style="width:100%;height:${rh}%;background:#10B981;border-radius:3px 3px 0 0;"></div></div><div style="flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;"><div style="width:100%;height:${dh}%;background:#EF4444;border-radius:3px 3px 0 0;"></div></div></div><span style="font-size:8px;color:${m.cur?'#FFC107':'#9CA3AF'};font-weight:${m.cur?'700':'400'};">${m.label}</span></div>`;

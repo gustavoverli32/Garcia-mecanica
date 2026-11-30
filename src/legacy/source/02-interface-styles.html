@@ -11,7 +11,7 @@ input,select,textarea,button{font-family:'Montserrat',sans-serif}
 .gm-nav-item[aria-current="page"]:hover{background:rgba(255,193,7,.12)!important}
 button:focus-visible,[role="button"]:focus-visible{outline:3px solid #FFC107;outline-offset:2px}
 button{touch-action:manipulation}
-#modal-bg{padding:12px}
+#modal-bg{padding:12px;z-index:10000!important}
 #modal-box{max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}
 #main-content{scrollbar-gutter:stable}
 @media (max-width:1100px){
@@ -82,6 +82,17 @@ button{touch-action:manipulation}
 }
 .gm-tw{overflow-x:auto;-webkit-overflow-scrolling:touch;}
 .gm-tw table{min-width:640px;}
+.gm-os-recent-row{cursor:pointer}.gm-os-recent-row:hover{background:#FFFBEB}
+.gm-os-inline-link{font:inherit;color:inherit;border:0;background:transparent;text-align:inherit;cursor:pointer;text-decoration:underline;text-decoration-color:#FFC107;text-underline-offset:3px;padding:4px 0}
+.gm-os-edit-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.gm-os-edit-fields label{display:flex;flex-direction:column;gap:6px;font-size:11px;color:#374151;font-weight:600;min-width:0}
+.gm-os-edit-fields input,.gm-os-edit-fields select{width:100%;min-width:0;padding:10px;border:2px solid #E5E7EB;border-radius:8px;font-size:13px;background:#fff}
+.gm-os-edit-error{color:#B91C1C;background:#FEF2F2;padding:12px;border-radius:8px;font-size:12px;line-height:1.5;margin:12px 0}
+.gm-os-edit-error[hidden]{display:none}.gm-os-edit-help{font-size:11px;color:#6B7280;line-height:1.5;margin:10px 0}
+.gm-os-payment-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #E5E7EB;font-size:12px;line-height:1.6}
+.gm-os-payment-row button{flex:0 0 auto}
+.edit-srv-row,.edit-peca-row{flex-wrap:wrap}.edit-srv-row input,.edit-peca-row input{min-width:0}
+@media(max-width:500px){.gm-os-edit-fields{grid-template-columns:1fr}.edit-peca-row .peca-nome,.edit-peca-row .peca-loja{flex:1 1 120px!important}}
 input:focus,select:focus,textarea:focus{outline:none;border-color:#FFC107!important;box-shadow:0 0 0 3px rgba(255,193,7,.12)!important}
 .gm-os-page{display:flex;flex-direction:column;gap:18px}
 .gm-os-flow-panel,.gm-os-history-panel{background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.07);padding:20px;min-width:0}

@@ -7,7 +7,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const index = await readFile(resolve(root, 'index.html'), 'utf8');
 const normalized = index.replace(/\r\n/g, '\n');
 const actual = createHash('sha256').update(normalized).digest('hex');
-const approved = '57155517db39b71b3bf24793609d816dcf3c7dad5a5120c04d2bee744474785e';
+const approved = 'fd2e415186c9cce83a3b20ba3ce37cd4ffa6f39fa85403dab5d4e4567b6c3699';
 if (actual !== approved) {
   throw new Error('O bundle publicado mudou. Revise visual, comportamento e dados antes de atualizar a referência aprovada.');
 }

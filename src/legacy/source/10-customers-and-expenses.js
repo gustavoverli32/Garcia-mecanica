@@ -38,7 +38,7 @@
     if(!c)return;
     const cOs=ordens.filter(o=>o.cliente_id===id);
     const cFat=faturamentos.filter(f=>f.cliente_id===id);
-    const totalGasto=cFat.reduce((s,f)=>s+parseFloat(f.valor||0),0);
+    const totalGasto=cFat.filter(f=>f.status==='Pago').reduce((s,f)=>s+parseFloat(f.valor||0),0);
     const obs=this._getObs(id);
     const devidoTotal=this._devidoCliente(id);
     const revisoes=this._revisoesCliente(id);
@@ -399,6 +399,7 @@
       <div class="gm-os-detail-total"><span>Valor da OS</span><strong>${esc(this._fmt(o.valor))}</strong></div>
       ${etapaAtual>=0?`<div class="gm-os-detail-actions gm-os-stage-actions"><button type="button" class="gm-os-action gm-os-action-secondary" ${etapaAtual===0?'disabled':''} onclick="window._garcia._avancarOSEtapa(${Number(o.id)},-1)">← Voltar etapa</button><button type="button" class="gm-os-action" ${etapaAtual===etapas.length-1?'disabled':''} onclick="window._garcia._avancarOSEtapa(${Number(o.id)},1)">Avançar etapa →</button></div>`:''}
       <div class="gm-os-detail-actions">${clienteAction}<button type="button" class="gm-os-action" onclick="window._garcia._editarOS(${Number(o.id)})">Editar OS e status</button></div>
+      <div class="gm-os-detail-actions gm-os-detail-more"><button type="button" class="gm-os-action gm-os-action-secondary" onclick="window._garcia._editarPagamentosOS(${Number(o.id)})">Editar pagamentos</button></div>
       <div class="gm-os-detail-actions gm-os-detail-more">
         <button type="button" class="gm-os-action gm-os-action-secondary" onclick="window._garcia._modalOrcamento(${Number(o.id)})">Gerar orçamento</button>
         ${!pago?`<button type="button" class="gm-os-action gm-os-action-secondary" onclick="window._garcia._modalPIX(${Number(o.id)})">Cobrar via PIX</button>`:''}
