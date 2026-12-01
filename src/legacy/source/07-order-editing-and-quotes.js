@@ -1,13 +1,17 @@
   _editarOS(id){
-    const o=this.state.ordens.find(x=>x.id===id)||{};
+    const o=this.state.ordens.find(x=>x.id===id);
+    if(!o)return;
+    this._edicaoOSOriginal=structuredClone(o);
+    const esc=v=>this._osEscape(v);
     const mecanicos=this.state.funcionarios||[];
     const mecNomeAtual=this._parseMec(o.servico);
-    const mecOpts=mecanicos.map(m=>`<option value="${m.id}" ${(o.mecanico_id==m.id||m.nome===mecNomeAtual)?'selected':''}>${m.nome} (${m.cargo||'Mecânico'})</option>`).join('');
+    const mecAtual=mecanicos.find(m=>mecNomeAtual!=='—'&&m.nome===mecNomeAtual)||mecanicos.find(m=>o.mecanico_id!=null&&o.mecanico_id==m.id);
+    const mecOpts=mecanicos.map(m=>`<option value="${m.id}" ${m===mecAtual?'selected':''}>${esc(m.nome)} (${esc(m.cargo||'Mecânico')})</option>`).join('');
 
     // Parse serviços existentes
     let servicos=[];
     try{ const p=JSON.parse(o.servico||'[]'); servicos=(Array.isArray(p)?p:[{nome:o.servico||'',valor:''}]).filter(x=>x.mecanico==null&&x.comissao_pct==null); }
-    catch(e){ servicos=[{nome:o.servico||'',valor:''}]; }
+    catch(e){ servicos=[{nome:String(o.servico||'').replace(/\s*\[(?:Mec|Com):[^\]]*\]/g,'').trim(),valor:''}]; }
 
     const srvRows=servicos.map((s,i)=>`
       <div class="edit-srv-row" style="display:flex;gap:8px;margin-bottom:8px;align-items:center;">
@@ -17,7 +21,7 @@
       </div>`).join('');
 
     let pecasExist=[];
-    try{ const pp=JSON.parse(o.pecas||'[]'); pecasExist=Array.isArray(pp)?pp:[]; }catch(e){ pecasExist=[]; }
+    try{ const pp=typeof o.pecas==='string'?JSON.parse(o.pecas):o.pecas; pecasExist=Array.isArray(pp)?pp:[]; }catch(e){ pecasExist=[]; }
     const pecaRows=pecasExist.map((p,i)=>`
       <div class="edit-peca-row" style="display:flex;gap:8px;margin-bottom:8px;align-items:center;">
         <input class="peca-nome" placeholder="Peça" value="${(p.nome||'').replace(/"/g,'&quot;')}" style="flex:2;padding:8px 10px;border:1.5px solid #E5E7EB;border-radius:7px;font-size:12px;">
@@ -37,10 +41,10 @@
         <button onclick="document.getElementById('modal-bg').style.display='none'" style="background:#F3F4F6;border:none;border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:18px;color:#6B7280;">×</button>
       </div>
 
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
+      <div class="gm-os-edit-fields" style="gap:10px;margin-bottom:14px;">
         <div>
           <div style="font-size:9px;font-weight:700;color:#374151;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;">Cliente</div>
-          <input id="edit-os-cli" value="${(o.clientes?.nome||'').replace(/"/g,'&quot;')}" placeholder="Nome do cliente" style="width:100%;padding:9px 12px;border:2px solid #E5E7EB;border-radius:8px;font-size:12px;font-family:'Montserrat',sans-serif;">
+          <select id="edit-os-cli" aria-label="Cliente da OS" style="width:100%;padding:9px 12px;border:2px solid #E5E7EB;border-radius:8px;font-size:12px;font-family:'Montserrat',sans-serif;"><option value="">Selecione o cliente</option>${(this.state.clientes||[]).map(c=>`<option value="${Number(c.id)}" ${c.id==o.cliente_id?'selected':''}>${esc(c.nome)}</option>`).join('')}</select>
         </div>
         <div>
           <div style="font-size:9px;font-weight:700;color:#374151;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;">Veículo</div>
@@ -53,13 +57,14 @@
         <div>
           <div style="font-size:9px;font-weight:700;color:#374151;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;">Status</div>
           <select id="edit-os-status" style="width:100%;padding:9px 12px;border:2px solid #E5E7EB;border-radius:8px;font-size:12px;font-family:'Montserrat',sans-serif;">
-            ${['Aguardando','Em Andamento','Aguardando Peça','Aguardando Pagamento','Concluída'].map(s=>`<option value="${s}" ${o.status===s?'selected':''}>${s}</option>`).join('')}
+            ${[...new Set(['Orçamento','Aguardando','Em Andamento','Aguardando Peça','Aguardando Pagamento','Concluída',o.status].filter(Boolean))].map(s=>`<option value="${esc(s)}" ${o.status===s?'selected':''}>${esc(s)}</option>`).join('')}
           </select>
         </div>
         <div>
           <div style="font-size:9px;font-weight:700;color:#374151;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;">Mecânico</div>
           <select id="edit-os-mec" onchange="window._garcia._onMecSelEdit(this.value)" style="width:100%;padding:9px 12px;border:2px solid #E5E7EB;border-radius:8px;font-size:12px;font-family:'Montserrat',sans-serif;">
-            <option value="">Selecione...</option>
+            <option value="" ${!mecAtual&&mecNomeAtual==='—'?'selected':''}>Sem mecânico</option>
+            ${mecNomeAtual&&mecNomeAtual!=='—'&&!mecAtual?`<option value="legado" selected>${esc(mecNomeAtual)}</option>`:''}
             ${mecOpts}
           </select>
         </div>
@@ -77,6 +82,7 @@
         </div>
       </div>
 
+      <div class="gm-os-edit-fields"><label>Horário<input id="edit-os-hora" type="time" step="1" value="${esc(o.hora||'')}"></label></div>
       <div style="margin-bottom:14px;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
           <div style="font-size:9px;font-weight:700;color:#374151;text-transform:uppercase;letter-spacing:1px;">🔧 Serviços</div>
@@ -96,17 +102,18 @@
 
       <div style="margin-bottom:16px;">
         <div style="font-size:9px;font-weight:700;color:#374151;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;">📎 Nota Fiscal da Peça</div>
-        ${o.nota_fiscal?`<div style="font-size:11px;color:#10B981;margin-bottom:6px;display:flex;align-items:center;gap:8px;">✓ Nota fiscal anexada — <button onclick="window._garcia._verNotaFiscalOS(${id})" style="background:none;border:none;color:#065F46;text-decoration:underline;cursor:pointer;font-size:11px;padding:0;">visualizar</button><button onclick="window._garcia._excluirNotaFiscalOS(${id})" style="background:none;border:none;color:#DC2626;text-decoration:underline;cursor:pointer;font-size:11px;padding:0;">excluir</button></div>`:''}
+        ${o.nota_fiscal?`<div style="font-size:11px;color:#10B981;margin-bottom:6px;display:flex;align-items:center;gap:8px;">✓ Nota fiscal anexada — <button type="button" onclick="window._garcia._verNotaFiscalOS(${id})" style="background:none;border:none;color:#065F46;text-decoration:underline;cursor:pointer;font-size:11px;padding:0;">visualizar</button></div><label class="gm-os-edit-help"><input id="edit-nf-remover" type="checkbox"> Remover anexo ao salvar</label>`:''}
         <input id="edit-nf-peca" type="file" accept="image/*,.pdf" style="width:100%;padding:8px;border:2px dashed #E5E7EB;border-radius:8px;font-size:12px;background:#FAFAFA;">
         <div id="edit-nf-preview" style="font-size:11px;color:#10B981;margin-top:4px;"></div>
       </div>
 
       <div style="background:#F9FAFB;border-radius:10px;padding:12px 14px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;">
         <span style="font-size:12px;font-weight:600;color:#374151;">Total da OS</span>
-        <span id="edit-os-total" style="font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;color:#111;">${this._fmt(o.valor)}</span>
+        <input id="edit-os-total" aria-label="Total da OS" type="number" min="0" step="0.01" value="${Number(o.valor||0).toFixed(2)}" style="width:150px;padding:9px;border:2px solid #E5E7EB;border-radius:8px;font-size:16px;font-weight:700;">
       </div>
-
-      <button onclick="window._garcia._salvarEdicaoOS(${id})" style="width:100%;padding:13px;background:#FFC107;border:none;border-radius:10px;font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;color:#000;cursor:pointer;letter-spacing:1px;">💾 SALVAR ALTERAÇÕES</button>
+      <p class="gm-os-edit-help">O total pode ser ajustado diretamente. Alterar os valores dos serviços recalcula esse total. Pagamentos já registrados são mantidos; para corrigir um recebimento, use “Editar pagamentos” no atendimento.</p>
+      <div id="edit-os-error" class="gm-os-edit-error" role="alert" hidden></div>
+      <div class="gm-os-detail-actions"><button type="button" class="gm-os-action gm-os-action-secondary" onclick="window._garcia._abrirAtendimento(${id})">Cancelar</button><button id="edit-os-save" type="button" class="gm-os-action" onclick="window._garcia._salvarEdicaoOS(${id})">Salvar alterações</button></div>
     `);
     if(box){box.style.maxWidth='580px';box.style.maxHeight='90vh';box.style.overflowY='auto';}
     this._nfDataUrl=null;
@@ -148,47 +155,165 @@
   }
 
   _calcEditTotal(){
-    const vals=[...document.querySelectorAll('.edit-srv-val')].map(i=>parseFloat(i.value)||0);
-    const total=vals.reduce((s,v)=>s+v,0);
-    const el=document.getElementById('edit-os-total');
-    if(el)el.textContent=this._fmt(total);
+    try{
+      const vals=[...document.querySelectorAll('.edit-srv-val')].map(i=>this._valorEdicaoOS(i.value||'0','Valor do serviço'));
+      const el=document.getElementById('edit-os-total');
+      if(el)el.value=vals.reduce((s,v)=>s+v,0).toFixed(2);
+    }catch(_){/* Preserve o total enquanto um valor está incompleto; o salvamento valida os campos. */}
   }
 
   async _salvarEdicaoOS(id){
-    const nomes=[...document.querySelectorAll('.edit-srv-nome')].map(i=>i.value.trim());
-    const vals=[...document.querySelectorAll('.edit-srv-val')].map(i=>parseFloat(i.value)||0);
-    const servicos=nomes.map((n,i)=>({nome:n,valor:vals[i]})).filter(s=>s.nome);
-    const total=vals.reduce((s,v)=>s+v,0);
-    const status=document.getElementById('edit-os-status')?.value||'Aguardando';
-    const veiculo=document.getElementById('edit-os-vei')?.value||'';
-    const placa=document.getElementById('edit-os-placa')?.value?.trim().toUpperCase()||'';
-    const data=document.getElementById('edit-os-data')?.value||'';
-    const obs=document.getElementById('edit-os-obs')?.value||'';
-    const mecId=document.getElementById('edit-os-mec')?.value||null;
-    const comPct=parseFloat(document.getElementById('edit-os-com')?.value||15);
-    const mecF=mecId?this.state.funcionarios.find(x=>x.id==mecId):null;
-    const servicoFull=[...servicos];
-    if(mecF)servicoFull.push({mecanico:mecF.nome});
-    servicoFull.push({comissao_pct:comPct});
-    const pecas=this._getPecasList2();
-    const updates={
-      veiculo, placa, status, data,
-      servico:JSON.stringify(servicoFull),
-      valor:total,
-      pecas:pecas.length?JSON.stringify(pecas):null,
-    };
-    const osAtual=this.state.ordens.find(x=>x.id===id);
-    if(status==='Aguardando Pagamento'){ updates.valor_pago=0; updates.status_pagamento='Pendente'; }
-    else if(osAtual && parseFloat(osAtual.valor_pago||0)>total){ updates.valor_pago=total; }
-    if(this._nfDataUrl) updates.nota_fiscal=this._nfDataUrl;
-    if(obs) updates.observacoes=obs;
-    const {error}=await this._db.from('ordens').update(updates).eq('id',id);
-    if(error){alert(this._msgErro(error));return;}
-    document.getElementById('modal-bg').style.display='none';
-    this._toast('OS #'+id+' atualizada com sucesso!');
-    await this._load();
-    const updated=this.state.ordens.find(x=>x.id===id);
-    if(updated) this._modalChecklist(updated);
+    if(this._salvandoEdicaoOS)return;
+    this._salvandoEdicaoOS=true;
+    const button=document.getElementById('edit-os-save');
+    if(button){button.disabled=true;button.textContent='Salvando…';}
+    try{
+      const value=id=>document.getElementById(id)?.value||'';
+      const nomes=[...document.querySelectorAll('.edit-srv-nome')].map(i=>i.value.trim());
+      const vals=[...document.querySelectorAll('.edit-srv-val')].map(i=>this._valorEdicaoOS(i.value||'0','Valor do serviço'));
+      const servicos=nomes.map((nome,i)=>({nome,valor:vals[i]})).filter(s=>s.nome);
+      if(!servicos.length)throw new Error('Informe pelo menos um serviço.');
+      const comPct=Number(value('edit-os-com'));
+      if(!Number.isFinite(comPct)||comPct<0||comPct>100)throw new Error('A comissão deve ficar entre 0 e 100%.');
+      const mecId=value('edit-os-mec');
+      const mecNome=mecId==='legado'?this._parseMec(this._edicaoOSOriginal.servico):(this.state.funcionarios||[]).find(f=>f.id==mecId)?.nome;
+      if(mecNome)servicos.push({mecanico:mecNome});
+      servicos.push({comissao_pct:comPct});
+      const pecas=[...document.querySelectorAll('.edit-peca-row')].map(row=>({nome:row.querySelector('.peca-nome')?.value.trim()||'',loja:row.querySelector('.peca-loja')?.value.trim()||'',valor:this._valorEdicaoOS(row.querySelector('.peca-val')?.value||'0','Valor da peça')})).filter(p=>p.nome||p.loja);
+      const updates={cliente_id:Number(value('edit-os-cli')),veiculo:value('edit-os-vei').trim(),placa:value('edit-os-placa').trim().toUpperCase(),status:value('edit-os-status'),data:value('edit-os-data'),observacoes:value('edit-os-obs').trim(),servico:JSON.stringify(servicos),valor:this._valorEdicaoOS(value('edit-os-total'),'Total da OS'),pecas:pecas.length?JSON.stringify(pecas):null};
+      if(value('edit-os-hora'))updates.hora=value('edit-os-hora');
+      if(document.getElementById('edit-nf-remover')?.checked)updates.nota_fiscal=null;
+      if(this._nfDataUrl)updates.nota_fiscal=this._nfDataUrl;
+      await this._persistirEdicaoOS(id,updates);
+      this._toast('OS #'+id+' atualizada.');
+      this._abrirAtendimento(id);
+    }catch(error){this._erroEdicaoOS('edit-os-error',error);}
+    finally{this._salvandoEdicaoOS=false;if(button){button.disabled=false;button.textContent='Salvar alterações';}}
+  }
+
+  _valorEdicaoOS(value,label){
+    const raw=String(value).trim();
+    const n=Number(raw.includes(',')?raw.replace(/\./g,'').replace(',','.'):raw);
+    if(!raw||!Number.isFinite(n)||n<0||Math.abs(n*100-Math.round(n*100))>0.00001)throw new Error(label+': informe um valor positivo ou zero, com até duas casas decimais.');
+    return Math.round(n*100)/100;
+  }
+  _dataEdicaoOS(value){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(value)||!Number.isFinite(Date.parse(value))||new Date(value).toISOString().slice(0,10)!==value)throw new Error('Informe uma data válida.');
+  }
+  _erroEdicaoOS(id,error){
+    const el=document.getElementById(id);
+    if(el){el.hidden=false;el.textContent=error.message||String(error);el.scrollIntoView({block:'nearest'});}
+    else this._toast(error.message||'Não foi possível salvar.',false);
+  }
+  _statusPagoOS(pago,total){return pago<=0?'Pendente':pago>=total?'Pago':'Parcial';}
+  _mesmoRegistroOS(a,b,keys){return keys.every(k=>JSON.stringify(a?.[k]??null)===JSON.stringify(b?.[k]??null));}
+  async _lerEdicaoOS(id){
+    const [os,receitas]=await Promise.all([this._db.from('ordens').select('*').eq('id',id),this._db.from('faturamentos').select('*').eq('os_id',id)]);
+    if(os.error||receitas.error)throw new Error('Não foi possível carregar a OS e seus pagamentos. Tente novamente.');
+    if(os.data?.length!==1)throw new Error('OS não encontrada ou acesso indisponível.');
+    return {os:os.data[0],receitas:receitas.data||[]};
+  }
+  async _atualizarEdicaoOS(table,before,patch){
+    const guard=table==='ordens'?['updated_at','cliente_id','valor','valor_pago','status','status_pagamento']:['updated_at','os_id','cliente_id','valor','forma','status','data'];
+    let query=this._db.from(table).update({...patch,updated_at:new Date().toISOString()}).eq('id',before.id);
+    for(const k of guard)query=before[k]==null?query.is(k,null):query.eq(k,before[k]);
+    const result=await query.select('*');
+    if(result.error)throw new Error(this._msgErro(result.error));
+    if(result.data?.length!==1)throw new Error('O registro mudou em outra tela. Reabra a OS antes de salvar.');
+    return result.data[0];
+  }
+  async _gravarEdicoesOS(changes){
+    const done=[];
+    try{
+      for(const change of changes){const after=await this._atualizarEdicaoOS(change.table,change.before,change.patch);done.push({...change,after});}
+      return done;
+    }catch(error){
+      let restored=true;
+      for(const change of [...done].reverse()){
+        const original=Object.fromEntries(Object.keys(change.patch).map(k=>[k,change.before[k]??null]));
+        try{await this._atualizarEdicaoOS(change.table,change.after,original);}catch(_){restored=false;}
+      }
+      throw new Error(error.message+(restored?' A edição não foi concluída. Reabra a OS para conferir os dados antes de tentar novamente.':' Parte da correção não pôde ser revertida. Confira esta OS e seus pagamentos antes de continuar.'));
+    }
+  }
+  _estadoEdicoesOS(changes){
+    const patch={};
+    for(const table of ['ordens','faturamentos']){
+      const changed=changes.filter(c=>c.table===table);
+      if(changed.length)patch[table]=(this.state[table]||[]).map(row=>{
+        const data=changed.find(c=>c.after.id===row.id)?.after;
+        return data?{...row,...data,clientes:{nome:(this.state.clientes||[]).find(c=>c.id===data.cliente_id)?.nome||row.clientes?.nome||''}}:row;
+      });
+    }
+    return new Promise(resolve=>this.setState(patch,()=>{this._render();resolve();}));
+  }
+  async _persistirEdicaoOS(id,updates){
+    this._dataEdicaoOS(updates.data);
+    if(!(this.state.clientes||[]).some(c=>c.id===updates.cliente_id))throw new Error('Selecione um cliente cadastrado.');
+    updates.valor=this._valorEdicaoOS(updates.valor,'Total da OS');
+    const {os,receitas}=await this._lerEdicaoOS(id);
+    const original=this._edicaoOSOriginal;
+    const fields=['cliente_id','veiculo','placa','servico','data','hora','valor','status','valor_pago','status_pagamento','observacoes','pecas','nota_fiscal','updated_at'];
+    if(!original||original.id!==id||!this._mesmoRegistroOS(original,os,fields))throw new Error('Esta OS foi atualizada. Reabra a edição para carregar os dados atuais.');
+    const pago=Number(os.valor_pago||0);
+    const recebido=receitas.filter(f=>f.status==='Pago').reduce((sum,f)=>sum+Number(f.valor),0);
+    if(updates.valor<Math.max(pago,recebido))throw new Error('O total não pode ser menor que o valor já recebido. Corrija os pagamentos primeiro.');
+    // Mudar a etapa nunca zera recebimentos. Alterar o total apenas reavalia o saldo.
+    if(updates.valor!==Number(os.valor))updates.status_pagamento=this._statusPagoOS(pago,updates.valor);
+    const changes=receitas.filter(f=>os.cliente_id!==updates.cliente_id&&f.cliente_id!==updates.cliente_id).map(f=>({table:'faturamentos',before:f,patch:{cliente_id:updates.cliente_id}}));
+    changes.push({table:'ordens',before:os,patch:updates});
+    await this._estadoEdicoesOS(await this._gravarEdicoesOS(changes));
+  }
+
+  async _editarPagamentosOS(id){
+    const request=Symbol();this._pagamentoEdicaoRequest=request;
+    this._openModal('<p id="gm-payment-loading" class="gm-os-edit-help">Carregando pagamentos…</p><button type="button" class="gm-os-action gm-os-action-secondary" onclick="window._garcia._closeModal()">Fechar</button>');
+    try{
+      const snapshot=await this._lerEdicaoOS(id);
+      if(this._pagamentoEdicaoRequest!==request||!document.getElementById('gm-payment-loading')||document.getElementById('modal-bg')?.style.display!=='flex')return;
+      this._pagamentosEdicaoOS=snapshot;
+      const {os,receitas}=snapshot,esc=v=>this._osEscape(v);
+      const pago=receitas.filter(f=>f.status==='Pago').reduce((s,f)=>s+Number(f.valor),0);
+      const rows=receitas.map(f=>`<div class="gm-os-payment-row"><div><strong>${esc(this._fmt(f.valor))}</strong> · ${esc(f.forma)}<br>${esc(this._dfmt(f.data))} · ${esc(f.status)}</div><button type="button" class="gm-os-action gm-os-action-secondary" aria-label="Editar pagamento ${Number(f.id)}" onclick="window._garcia._formEditarPagamentoOS(${Number(f.id)})">Editar</button></div>`).join('');
+      this._openModal(`<div class="gm-os-detail-head"><div><span class="gm-os-detail-number">OS #${id}</span><h2>Pagamentos da OS</h2></div><button type="button" class="gm-os-detail-close" aria-label="Fechar pagamentos" onclick="window._garcia._closeModal()">×</button></div><p class="gm-os-edit-help">Total da OS: ${esc(this._fmt(os.valor))} · Recebimentos vinculados: ${esc(this._fmt(pago))}</p>${Math.abs(pago-Number(os.valor_pago||0))>0.005?`<p class="gm-os-edit-error">O valor pago na OS (${esc(this._fmt(os.valor_pago))}) difere dos recebimentos vinculados. Ao salvar uma correção, o saldo desta OS será recalculado pelos lançamentos marcados como pagos.</p>`:''}${rows||'<p class="gm-os-edit-help">Nenhum pagamento vinculado a esta OS.</p>'}<p class="gm-os-edit-help">Corrija valor, data, forma ou situação de cada lançamento. As comissões já pagas aos funcionários devem ser conferidas separadamente.</p><div class="gm-os-detail-actions"><button type="button" class="gm-os-action gm-os-action-secondary" onclick="window._garcia._abrirAtendimento(${id})">Voltar à OS</button>${Number(os.valor_pago||0)<Number(os.valor)?`<button type="button" class="gm-os-action" onclick="window._garcia._modalPagamento(${id},true)">Registrar pagamento</button>`:''}</div>`);
+    }catch(error){if(this._pagamentoEdicaoRequest===request&&document.getElementById('gm-payment-loading')&&document.getElementById('modal-bg')?.style.display==='flex')this._openModal(`<p class="gm-os-edit-error" role="alert">${this._osEscape(error.message)}</p><button type="button" class="gm-os-action gm-os-action-secondary" onclick="window._garcia._abrirAtendimento(${id})">Voltar à OS</button>`);}
+  }
+  _formEditarPagamentoOS(receitaId){
+    const snapshot=this._pagamentosEdicaoOS;
+    const f=snapshot?.receitas.find(f=>f.id===receitaId);if(!f)return;
+    const esc=v=>this._osEscape(v);
+    const options=(values,current)=>[...new Set([...values,current].filter(Boolean))].map(v=>`<option value="${esc(v)}" ${v===current?'selected':''}>${esc(v)}</option>`).join('');
+    this._openModal(`<div class="gm-os-detail-head"><div><span class="gm-os-detail-number">OS #${snapshot.os.id}</span><h2>Editar pagamento</h2></div><button type="button" class="gm-os-detail-close" aria-label="Fechar edição de pagamento" onclick="window._garcia._closeModal()">×</button></div><div class="gm-os-edit-fields"><label>Valor (R$)<input id="edit-pg-valor" type="number" step="0.01" min="0" value="${Number(f.valor).toFixed(2)}"></label><label>Data<input id="edit-pg-data" type="date" value="${esc(f.data)}"></label><label>Forma de pagamento<select id="edit-pg-forma">${options(['Pix','Cartão','Dinheiro'],f.forma)}</select></label><label>Situação<select id="edit-pg-status">${options(['Pago','Pendente'],f.status)}</select></label></div><p class="gm-os-edit-help">Esta correção atualiza o lançamento existente no financeiro e recalcula o valor pago e o saldo da OS. A etapa do atendimento é mantida.</p><div id="edit-pg-error" class="gm-os-edit-error" role="alert" hidden></div><div class="gm-os-detail-actions"><button type="button" class="gm-os-action gm-os-action-secondary" onclick="window._garcia._editarPagamentosOS(${snapshot.os.id})">Cancelar</button><button type="button" id="edit-pg-save" class="gm-os-action" onclick="window._garcia._salvarPagamentoEditadoOS(${receitaId})">Salvar pagamento</button></div>`);
+  }
+  async _salvarPagamentoEditadoOS(receitaId){
+    if(this._salvandoPagamentoEditado)return;
+    this._salvandoPagamentoEditado=true;
+    const button=document.getElementById('edit-pg-save');
+    if(button){button.disabled=true;button.textContent='Salvando…';}
+    try{
+      const value=id=>document.getElementById(id)?.value||'';
+      const id=this._pagamentosEdicaoOS.os.id;
+      await this._persistirPagamentoEditadoOS(receitaId,{valor:this._valorEdicaoOS(value('edit-pg-valor'),'Valor do pagamento'),data:value('edit-pg-data'),forma:value('edit-pg-forma'),status:value('edit-pg-status')});
+      this._toast('Pagamento corrigido e saldo da OS atualizado.');
+      this._abrirAtendimento(id);
+    }catch(error){this._erroEdicaoOS('edit-pg-error',error);}
+    finally{this._salvandoPagamentoEditado=false;if(button){button.disabled=false;button.textContent='Salvar pagamento';}}
+  }
+  async _persistirPagamentoEditadoOS(receitaId,patch){
+    patch.valor=this._valorEdicaoOS(patch.valor,'Valor do pagamento');this._dataEdicaoOS(patch.data);
+    const original=this._pagamentosEdicaoOS;
+    if(!original)throw new Error('Reabra a edição do pagamento.');
+    const {os,receitas}=await this._lerEdicaoOS(original.os.id);
+    const before=receitas.find(f=>f.id===receitaId);
+    const antigo=original.receitas.find(f=>f.id===receitaId);
+    if(!before||!antigo)throw new Error('O pagamento não pertence a esta OS.');
+    if(!['Pix','Cartão','Dinheiro',antigo.forma].includes(patch.forma)||!['Pago','Pendente',antigo.status].includes(patch.status))throw new Error('Selecione forma e situação válidas.');
+    const fields=['id','os_id','cliente_id','valor','forma','data','status','updated_at'];
+    if(!this._mesmoRegistroOS(os,original.os,['valor','valor_pago','cliente_id','status','status_pagamento','updated_at'])||receitas.length!==original.receitas.length||receitas.some(f=>!this._mesmoRegistroOS(f,original.receitas.find(x=>x.id===f.id),fields)))throw new Error('Os pagamentos mudaram em outra tela. Reabra a lista antes de salvar.');
+    const totalPago=Math.round(receitas.reduce((sum,f)=>{const p=f.id===receitaId?{...f,...patch}:f;return sum+(p.status==='Pago'?Number(p.valor):0);},0)*100)/100;
+    if(totalPago>Number(os.valor))throw new Error('Os recebimentos pagos não podem ultrapassar o total da OS. Ajuste o total da OS primeiro.');
+    const changes=[{table:'faturamentos',before,patch:{...patch,cliente_id:os.cliente_id}},{table:'ordens',before:os,patch:{valor_pago:totalPago,status_pagamento:this._statusPagoOS(totalPago,Number(os.valor))}}];
+    await this._estadoEdicoesOS(await this._gravarEdicoesOS(changes));
   }
 
   /* ═══════════════ PIX ═══════════════ */

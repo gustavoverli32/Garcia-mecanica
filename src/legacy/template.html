@@ -264,6 +264,13 @@ input,select,textarea,button{font-family:'Montserrat',sans-serif}
 @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @keyframes toastIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 #gm-hamburger{display:none}
+.gm-nav-item:hover{background:rgba(255,193,7,.06)!important}
+.gm-nav-item[aria-current="page"]:hover{background:rgba(255,193,7,.12)!important}
+button:focus-visible,[role="button"]:focus-visible{outline:3px solid #FFC107;outline-offset:2px}
+button{touch-action:manipulation}
+#modal-bg{padding:12px;z-index:10000!important}
+#modal-box{max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}
+#main-content{scrollbar-gutter:stable}
 @media (max-width:1100px){
   #main-content [style*="display:grid"]>*{min-width:0!important;}
   #main-content [style*="grid-template-columns:repeat(4"]{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
@@ -284,7 +291,7 @@ input,select,textarea,button{font-family:'Montserrat',sans-serif}
   [style*="grid-template-columns:repeat(3"]{grid-template-columns:repeat(2,1fr)!important;}
   [style*="grid-template-columns:repeat(4"]{grid-template-columns:repeat(2,1fr)!important;}
   [style*="grid-template-columns:1fr 264px"]{grid-template-columns:1fr!important;}
-  #modal-box{width:92%!important;max-width:none!important;padding:20px 16px!important;max-height:88vh!important;overflow-y:auto!important;}
+  #modal-box{width:100%!important;max-width:none!important;padding:20px 16px!important;max-height:calc(100dvh - 24px)!important;overflow-y:auto!important;}
   #ai-panel{width:100vw!important;height:100dvh!important;top:0!important;left:0!important;right:0!important;bottom:0!important;border-radius:0!important;}
   #ai-btn{bottom:20px!important;right:20px!important;}
   #ai-input{font-size:16px!important;}
@@ -322,7 +329,8 @@ input,select,textarea,button{font-family:'Montserrat',sans-serif}
   #main-content tbody td:not([data-l])::before,#modal-box tbody td:not([data-l])::before{display:none;}
   #main-content tbody td>div,#modal-box tbody td>div{justify-content:flex-end!important;flex-wrap:wrap;}
   #main-content tbody td[data-l]:empty::after{content:'—';color:#D1D5DB;}
-  #main-content tbody td button{min-height:34px!important;}
+  #main-content tbody td button{min-height:44px!important;}
+  #main-content select,#main-content input[type="search"],#main-content button,.gm-page-action{min-height:44px}
   #main-content{padding-bottom:calc(88px + env(safe-area-inset-bottom))!important;}
 }
 @media (min-width:861px){
@@ -331,12 +339,32 @@ input,select,textarea,button{font-family:'Montserrat',sans-serif}
 }
 .gm-tw{overflow-x:auto;-webkit-overflow-scrolling:touch;}
 .gm-tw table{min-width:640px;}
+.gm-os-recent-row{cursor:pointer}.gm-os-recent-row:hover{background:#FFFBEB}
+.gm-os-inline-link{font:inherit;color:inherit;border:0;background:transparent;text-align:inherit;cursor:pointer;text-decoration:underline;text-decoration-color:#FFC107;text-underline-offset:3px;padding:4px 0}
+.gm-os-edit-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.gm-os-edit-fields label{display:flex;flex-direction:column;gap:6px;font-size:11px;color:#374151;font-weight:600;min-width:0}
+.gm-os-edit-fields input,.gm-os-edit-fields select{width:100%;min-width:0;padding:10px;border:2px solid #E5E7EB;border-radius:8px;font-size:13px;background:#fff}
+.gm-os-edit-error{color:#B91C1C;background:#FEF2F2;padding:12px;border-radius:8px;font-size:12px;line-height:1.5;margin:12px 0}
+.gm-os-edit-error[hidden]{display:none}.gm-os-edit-help{font-size:11px;color:#6B7280;line-height:1.5;margin:10px 0}
+.gm-os-payment-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #E5E7EB;font-size:12px;line-height:1.6}
+.gm-os-payment-row button{flex:0 0 auto}
+.edit-srv-row,.edit-peca-row{flex-wrap:wrap}.edit-srv-row input,.edit-peca-row input{min-width:0}
+@media(max-width:500px){.gm-os-edit-fields{grid-template-columns:1fr}.edit-peca-row .peca-nome,.edit-peca-row .peca-loja{flex:1 1 120px!important}}
 input:focus,select:focus,textarea:focus{outline:none;border-color:#FFC107!important;box-shadow:0 0 0 3px rgba(255,193,7,.12)!important}
 .gm-os-page{display:flex;flex-direction:column;gap:18px}
 .gm-os-flow-panel,.gm-os-history-panel{background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.07);padding:20px;min-width:0}
 .gm-os-section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}
 .gm-os-section-head h2{font-family:'Rajdhani',sans-serif;font-size:19px;color:#111;line-height:1.2}
 .gm-os-section-head p{font-size:11px;color:#9CA3AF;line-height:1.5;margin-top:3px}
+.gm-os-view-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.gm-os-view-toggle{border:1px solid #E5E7EB;border-radius:8px;background:#fff;color:#374151;padding:8px 11px;min-height:36px;cursor:pointer;font-size:11px;font-weight:700;white-space:nowrap}
+.gm-os-view-toggle:hover{border-color:#FFC107;background:#FFFBEB}
+.gm-os-compacta .gm-os-flow{grid-template-columns:repeat(4,minmax(0,1fr));min-width:0;gap:8px}
+.gm-os-compacta .gm-os-stage{padding:7px}
+.gm-os-compacta .gm-os-stage-list{gap:6px;min-height:70px}
+.gm-os-compacta .gm-os-stage-empty{min-height:70px}
+.gm-os-compacta .gm-os-card{min-height:118px;gap:5px;padding:9px}
+.gm-os-compacta .gm-os-card-service{min-height:0;-webkit-line-clamp:1}
 .gm-os-total{background:#FFFBEB;color:#92400E;padding:6px 10px;border-radius:20px;font-size:10px;font-weight:700;white-space:nowrap}
 .gm-os-flow-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:7px}
 .gm-os-flow{display:grid;grid-template-columns:repeat(4,minmax(220px,1fr));gap:11px;min-width:925px;align-items:start}
@@ -395,8 +423,10 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#FFC107!import
 .gm-os-action-danger{background:#FEF2F2;color:#DC2626}
 .gm-os-action:disabled{opacity:.45;cursor:not-allowed}.gm-os-stage-actions{margin-bottom:9px}.gm-os-note h2{font-family:'Rajdhani',sans-serif;font-size:21px;color:#111;margin:0 0 8px}.gm-os-note p{font-size:12px;color:#6B7280;line-height:1.5;margin:0 0 14px}.gm-os-note-paid{background:#ECFDF5;color:#047857;font-size:16px;font-weight:700;border-radius:9px;padding:14px;margin-bottom:14px}.gm-os-note .gm-os-detail-actions{margin-bottom:12px}.gm-os-note .gm-os-note-help{font-size:10px;color:#92400E}
 @media (max-width:1200px){.gm-os-flow{min-width:0;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1000px){.gm-os-compacta .gm-os-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){.gm-os-flow-panel,.gm-os-history-panel{padding:14px}.gm-os-section-head{flex-wrap:wrap}.gm-os-detail-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:500px){.gm-os-flow{grid-template-columns:1fr}.gm-os-detail-grid{grid-template-columns:1fr}.gm-os-history-list{grid-template-columns:1fr}}
+@media (max-width:500px){.gm-os-compacta .gm-os-flow{grid-template-columns:1fr}.gm-os-view-actions{justify-content:flex-start}}
 </style>
 </helmet>
 
@@ -451,7 +481,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#FFC107!import
     </div>
     <nav style="flex:1;padding:10px 8px;display:flex;flex-direction:column;gap:1px;">
       <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="6">
-        <div style="{{ n.s }}" sc-camel-on-click="{{ n.go }}">{{ n.iconEl }}<span style="{{ n.t }}">{{ n.label }}</span><sc-if value="{{ n.badge }}" hint-placeholder-val="{{ false }}"><span style="margin-left:auto;background:#FF8C00;color:#fff;font-size:9px;font-weight:700;padding:1px 6px;border-radius:10px;">{{ n.badgeVal }}</span></sc-if></div>
+        <button type="button" class="gm-nav-item" style="{{ n.s }}" aria-current="{{ n.current }}" sc-camel-on-click="{{ n.go }}">{{ n.iconEl }}<span style="{{ n.t }}">{{ n.label }}</span><sc-if value="{{ n.badge }}" hint-placeholder-val="{{ false }}"><span style="margin-left:auto;background:#FF8C00;color:#fff;font-size:9px;font-weight:700;padding:1px 6px;border-radius:10px;">{{ n.badgeVal }}</span></sc-if></button>
       </sc-for>
     </nav>
     <div style="padding:12px 14px;border-top:1px solid #262626;">
@@ -468,12 +498,12 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#FFC107!import
   <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0;">
     <div style="background:#fff;border-bottom:1px solid #E5E7EB;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;">
       <div style="display:flex;align-items:center;gap:12px;min-width:0;">
-        <div id="gm-hamburger" sc-camel-on-click="{{ openSidebar }}" style="align-items:center;justify-content:center;width:36px;height:36px;background:#F3F4F6;border-radius:8px;cursor:pointer;flex-shrink:0;">
+        <button type="button" id="gm-hamburger" aria-label="Abrir menu" aria-controls="gm-sidebar" aria-expanded="false" sc-camel-on-click="{{ openSidebar }}" style="align-items:center;justify-content:center;width:44px;height:44px;border:0;background:#F3F4F6;border-radius:8px;cursor:pointer;flex-shrink:0;">
           <svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-        </div>
+        </button>
         <div style="min-width:0;overflow:hidden;"><div style="font-family:'Rajdhani',sans-serif;font-size:21px;font-weight:700;color:#111;letter-spacing:.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ pageTitle }}</div><div style="font-size:10px;color:#9CA3AF;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ pageSub }}</div></div>
       </div>
-      <div sc-camel-on-click="{{ pageAction }}" style="background:#FFC107;border-radius:8px;padding:9px 14px;cursor:pointer;flex-shrink:0;display:{{ pageBtnDisplay }};"><span style="font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:700;color:#000;letter-spacing:.5px;white-space:nowrap;">{{ pageBtn }}</span></div>
+      <button type="button" class="gm-page-action" sc-camel-on-click="{{ pageAction }}" style="background:#FFC107;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;flex-shrink:0;display:{{ pageBtnDisplay }};"><span style="font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:700;color:#000;letter-spacing:.5px;white-space:nowrap;">{{ pageBtn }}</span></button>
     </div>
     <div id="main-content" style="flex:1;overflow-y:auto;padding:20px 24px;">
       <div style="font-size:13px;color:#9CA3AF;text-align:center;padding:40px;">Carregando...</div>
@@ -483,13 +513,13 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#FFC107!import
 
 <!-- MODALS -->
 <div id="modal-bg" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1000;align-items:center;justify-content:center;">
-  <div id="modal-box" style="background:#fff;border-radius:16px;padding:28px;width:90%;max-width:480px;box-shadow:0 24px 60px rgba(0,0,0,.25);animation:fadeIn .2s ease;"></div>
+  <div id="modal-box" role="dialog" aria-modal="true" tabindex="-1" style="background:#fff;border-radius:16px;padding:28px;width:90%;max-width:480px;box-shadow:0 24px 60px rgba(0,0,0,.25);animation:fadeIn .2s ease;"></div>
 </div>
 
 <!-- AI CHAT BUTTON -->
-<div id="ai-btn" sc-camel-on-click="{{ toggleAI }}" style="position:fixed;bottom:28px;right:28px;z-index:9000;width:52px;height:52px;background:linear-gradient(135deg,#FFC107,#FF8C00);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 20px rgba(255,193,7,.4);transition:transform .2s;" title="Assistente IA Garcia">
+<button type="button" id="ai-btn" aria-label="Abrir assistente de melhorias" sc-camel-on-click="{{ toggleAI }}" style="position:fixed;bottom:28px;right:28px;z-index:9000;width:52px;height:52px;border:0;background:linear-gradient(135deg,#FFC107,#FF8C00);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 20px rgba(255,193,7,.4);transition:transform .2s;" title="Assistente IA Garcia">
   <svg width="24" height="24" sc-camel-view-box="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><circle cx="12" cy="10" r="1" fill="#000"></circle><circle cx="8" cy="10" r="1" fill="#000"></circle><circle cx="16" cy="10" r="1" fill="#000"></circle></svg>
-</div>
+</button>
 
 <!-- AI CHAT PANEL -->
 <div id="ai-panel" style="display:none;position:fixed;bottom:92px;right:28px;z-index:9001;width:360px;height:480px;background:#fff;border-radius:16px;box-shadow:0 16px 48px rgba(0,0,0,.18);display:none;flex-direction:column;overflow:hidden;animation:fadeIn .2s ease;">
@@ -530,6 +560,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#FFC107!import
 </sc-if>
 </x-dc>
 <script type="text/x-dc" data-dc-script="">
+
 class Component extends DCLogic {
   _PWD = '123456';
   /* Usuário do Supabase Auth do desenvolvedor: a tela pede só a senha. */
@@ -731,7 +762,7 @@ class Component extends DCLogic {
   _goDep = this._nav('despesas'); _goFin = this._nav('financeiro'); _goDash = this._nav('dashboard'); _goRecom = this._nav('recomendacoes');
 
   _fmt(v){ return 'R$\u00a0'+Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}); }
-  _mkey(d){ if(!d)return''; const x=new Date(d); return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0'); }
+  _mkey(d){ if(!d)return''; if(/^\d{4}-\d{2}-\d{2}$/.test(String(d)))return String(d).slice(0,7); const x=new Date(d); return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0'); }
   _dfmt(d){ if(!d)return'—'; return new Date(d+'T12:00:00').toLocaleDateString('pt-BR'); }
   _stStyle(s){ const m={'Aguardando':'background:#EEF2FF;color:#4338CA','Em Andamento':'background:#FFFBEB;color:#B45309','Aguardando Peça':'background:#FFF7ED;color:#C2410C','Aguardando Pagamento':'background:#FEF2F2;color:#DC2626','Concluída':'background:#ECFDF5;color:#059669','Orçamento':'background:#F5F3FF;color:#6D28D9'}; return (m[s]||'background:#F3F4F6;color:#374151')+';font-size:9px;font-weight:700;padding:3px 9px;border-radius:20px;'; }
   _today(){ const n=new Date(); return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0'); }
@@ -947,6 +978,7 @@ class Component extends DCLogic {
       if(a)this._mobObs.observe(a,{childList:true,subtree:true});
       if(b)this._mobObs.observe(b,{childList:true,subtree:true});
       this._mobLabels();
+      this._toggleSidebar(false);
     };
     setTimeout(go,300);
   }
@@ -955,11 +987,38 @@ class Component extends DCLogic {
     const bg=document.getElementById('modal-bg');
     const box=document.getElementById('modal-box');
     if(!bg||!box)return;
+    if(bg.style.display!=='flex')this._modalReturnFocus=document.activeElement;
     box.innerHTML=html;
+    box.scrollTop=0;
     bg.style.display='flex';
     bg.onclick=(e)=>{ if(e.target===bg) this._closeModal(); };
+    box.onclick=()=>queueMicrotask(()=>{if(bg.style.display==='none')this._closeModal();});
+    if(!this._modalEscapeHandler){
+      this._modalEscapeHandler=(e)=>{
+        const open=document.getElementById('modal-bg')?.style.display==='flex';
+        if(e.key==='Tab'&&open){
+          const controls=[...box.querySelectorAll('button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),a[href]')].filter(el=>el.getClientRects().length);
+          if(controls.length){
+            const first=controls[0],last=controls[controls.length-1];
+            if(e.shiftKey&&(document.activeElement===first||document.activeElement===box)){e.preventDefault();last.focus();}
+            else if(!e.shiftKey&&(document.activeElement===last||document.activeElement===box)){e.preventDefault();first.focus();}
+          }
+          return;
+        }
+        if(e.key!=='Escape')return;
+        if(open)this._closeModal();
+        else if(document.getElementById('gm-sidebar')?.classList.contains('gm-open'))this._toggleSidebar(false);
+      };
+      document.addEventListener('keydown',this._modalEscapeHandler);
+    }
+    box.focus({preventScroll:true});
   }
-  _closeModal(){ const bg=document.getElementById('modal-bg'); if(bg) bg.style.display='none'; }
+  _closeModal(){
+    const bg=document.getElementById('modal-bg');
+    if(bg)bg.style.display='none';
+    if(this._modalReturnFocus?.isConnected)this._modalReturnFocus.focus({preventScroll:true});
+    this._modalReturnFocus=null;
+  }
 
   _modalOS(){
     const box=document.getElementById('modal-box');
@@ -1661,15 +1720,19 @@ class Component extends DCLogic {
   }
 
   _editarOS(id){
-    const o=this.state.ordens.find(x=>x.id===id)||{};
+    const o=this.state.ordens.find(x=>x.id===id);
+    if(!o)return;
+    this._edicaoOSOriginal=structuredClone(o);
+    const esc=v=>this._osEscape(v);
     const mecanicos=this.state.funcionarios||[];
     const mecNomeAtual=this._parseMec(o.servico);
-    const mecOpts=mecanicos.map(m=>`<option value="${m.id}" ${(o.mecanico_id==m.id||m.nome===mecNomeAtual)?'selected':''}>${m.nome} (${m.cargo||'Mecânico'})</option>`).join('');
+    const mecAtual=mecanicos.find(m=>mecNomeAtual!=='—'&&m.nome===mecNomeAtual)||mecanicos.find(m=>o.mecanico_id!=null&&o.mecanico_id==m.id);
+    const mecOpts=mecanicos.map(m=>`<option value="${m.id}" ${m===mecAtual?'selected':''}>${esc(m.nome)} (${esc(m.cargo||'Mecânico')})</option>`).join('');
 
     // Parse serviços existentes
     let servicos=[];
     try{ const p=JSON.parse(o.servico||'[]'); servicos=(Array.isArray(p)?p:[{nome:o.servico||'',valor:''}]).filter(x=>x.mecanico==null&&x.comissao_pct==null); }
-    catch(e){ servicos=[{nome:o.servico||'',valor:''}]; }
+    catch(e){ servicos=[{nome:String(o.servico||'').replace(/\s*\[(?:Mec|Com):[^\]]*\]/g,'').trim(),valor:''}]; }
 
     const srvRows=servicos.map((s,i)=>`
       <div class="edit-srv-row" style="display:flex;gap:8px;margin-bottom:8px;align-items:center;">
@@ -1679,7 +1742,7 @@ class Component extends DCLogic {
       </div>`).join('');
 
     let pecasExist=[];
-    try{ const pp=JSON.parse(o.pecas||'[]'); pecasExist=Array.isArray(pp)?pp:[]; }catch(e){ pecasExist=[]; }
+    try{ const pp=typeof o.pecas==='string'?JSON.parse(o.pecas):o.pecas; pecasExist=Array.isArray(pp)?pp:[]; }catch(e){ pecasExist=[]; }
     const pecaRows=pecasExist.map((p,i)=>`
       <div class="edit-peca-row" style="display:flex;gap:8px;margin-bottom:8px;align-items:center;">
         <input class="peca-nome" placeholder="Peça" value="${(p.nome||'').replace(/"/g,'&quot;')}" style="flex:2;padding:8px 10px;border:1.5px solid #E5E7EB;border-radius:7px;font-size:12px;">
@@ -1699,10 +1762,10 @@ class Component extends DCLogic {
         <button onclick="document.getElementById('modal-bg').style.display='none'" style="background:#F3F4F6;border:none;border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:18px;color:#6B7280;">×</button>
       </div>
 
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
+      <div class="gm-os-edit-fields" style="gap:10px;margin-bottom:14px;">
         <div>
           <div style="font-size:9px;font-weight:700;color:#374151;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;">Cliente</div>
-          <input id="edit-os-cli" value="${(o.clientes?.nome||'').replace(/"/g,'&quot;')}" placeholder="Nome do cliente" style="width:100%;padding:9px 12px;border:2px solid #E5E7EB;border-radius:8px;font-size:12px;font-family:'Montserrat',sans-serif;">
+          <select id="edit-os-cli" aria-label="Cliente da OS" style="width:100%;padding:9px 12px;border:2px solid #E5E7EB;border-radius:8px;font-size:12px;font-family:'Montserrat',sans-serif;"><option value="">Selecione o cliente</option>${(this.state.clientes||[]).map(c=>`<option value="${Number(c.id)}" ${c.id==o.cliente_id?'selected':''}>${esc(c.nome)}</option>`).join('')}</select>
         </div>
         <div>
           <div style="font-size:9px;font-weight:700;color:#374151;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;">Veículo</div>
@@ -1715,13 +1778,14 @@ class Component extends DCLogic {
         <div>
           <div style="font-size:9px;font-weight:700;color:#374151;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;">Status</div>
           <select id="edit-os-status" style="width:100%;padding:9px 12px;border:2px solid #E5E7EB;border-radius:8px;font-size:12px;font-family:'Montserrat',sans-serif;">
-            ${['Aguardando','Em Andamento','Aguardando Peça','Aguardando Pagamento','Concluída'].map(s=>`<option value="${s}" ${o.status===s?'selected':''}>${s}</option>`).join('')}
+            ${[...new Set(['Orçamento','Aguardando','Em Andamento','Aguardando Peça','Aguardando Pagamento','Concluída',o.status].filter(Boolean))].map(s=>`<option value="${esc(s)}" ${o.status===s?'selected':''}>${esc(s)}</option>`).join('')}
           </select>
         </div>
         <div>
           <div style="font-size:9px;font-weight:700;color:#374151;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;">Mecânico</div>
           <select id="edit-os-mec" onchange="window._garcia._onMecSelEdit(this.value)" style="width:100%;padding:9px 12px;border:2px solid #E5E7EB;border-radius:8px;font-size:12px;font-family:'Montserrat',sans-serif;">
-            <option value="">Selecione...</option>
+            <option value="" ${!mecAtual&&mecNomeAtual==='—'?'selected':''}>Sem mecânico</option>
+            ${mecNomeAtual&&mecNomeAtual!=='—'&&!mecAtual?`<option value="legado" selected>${esc(mecNomeAtual)}</option>`:''}
             ${mecOpts}
           </select>
         </div>
@@ -1739,6 +1803,7 @@ class Component extends DCLogic {
         </div>
       </div>
 
+      <div class="gm-os-edit-fields"><label>Horário<input id="edit-os-hora" type="time" step="1" value="${esc(o.hora||'')}"></label></div>
       <div style="margin-bottom:14px;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
           <div style="font-size:9px;font-weight:700;color:#374151;text-transform:uppercase;letter-spacing:1px;">🔧 Serviços</div>
@@ -1758,17 +1823,18 @@ class Component extends DCLogic {
 
       <div style="margin-bottom:16px;">
         <div style="font-size:9px;font-weight:700;color:#374151;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;">📎 Nota Fiscal da Peça</div>
-        ${o.nota_fiscal?`<div style="font-size:11px;color:#10B981;margin-bottom:6px;display:flex;align-items:center;gap:8px;">✓ Nota fiscal anexada — <button onclick="window._garcia._verNotaFiscalOS(${id})" style="background:none;border:none;color:#065F46;text-decoration:underline;cursor:pointer;font-size:11px;padding:0;">visualizar</button><button onclick="window._garcia._excluirNotaFiscalOS(${id})" style="background:none;border:none;color:#DC2626;text-decoration:underline;cursor:pointer;font-size:11px;padding:0;">excluir</button></div>`:''}
+        ${o.nota_fiscal?`<div style="font-size:11px;color:#10B981;margin-bottom:6px;display:flex;align-items:center;gap:8px;">✓ Nota fiscal anexada — <button type="button" onclick="window._garcia._verNotaFiscalOS(${id})" style="background:none;border:none;color:#065F46;text-decoration:underline;cursor:pointer;font-size:11px;padding:0;">visualizar</button></div><label class="gm-os-edit-help"><input id="edit-nf-remover" type="checkbox"> Remover anexo ao salvar</label>`:''}
         <input id="edit-nf-peca" type="file" accept="image/*,.pdf" style="width:100%;padding:8px;border:2px dashed #E5E7EB;border-radius:8px;font-size:12px;background:#FAFAFA;">
         <div id="edit-nf-preview" style="font-size:11px;color:#10B981;margin-top:4px;"></div>
       </div>
 
       <div style="background:#F9FAFB;border-radius:10px;padding:12px 14px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;">
         <span style="font-size:12px;font-weight:600;color:#374151;">Total da OS</span>
-        <span id="edit-os-total" style="font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;color:#111;">${this._fmt(o.valor)}</span>
+        <input id="edit-os-total" aria-label="Total da OS" type="number" min="0" step="0.01" value="${Number(o.valor||0).toFixed(2)}" style="width:150px;padding:9px;border:2px solid #E5E7EB;border-radius:8px;font-size:16px;font-weight:700;">
       </div>
-
-      <button onclick="window._garcia._salvarEdicaoOS(${id})" style="width:100%;padding:13px;background:#FFC107;border:none;border-radius:10px;font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;color:#000;cursor:pointer;letter-spacing:1px;">💾 SALVAR ALTERAÇÕES</button>
+      <p class="gm-os-edit-help">O total pode ser ajustado diretamente. Alterar os valores dos serviços recalcula esse total. Pagamentos já registrados são mantidos; para corrigir um recebimento, use “Editar pagamentos” no atendimento.</p>
+      <div id="edit-os-error" class="gm-os-edit-error" role="alert" hidden></div>
+      <div class="gm-os-detail-actions"><button type="button" class="gm-os-action gm-os-action-secondary" onclick="window._garcia._abrirAtendimento(${id})">Cancelar</button><button id="edit-os-save" type="button" class="gm-os-action" onclick="window._garcia._salvarEdicaoOS(${id})">Salvar alterações</button></div>
     `);
     if(box){box.style.maxWidth='580px';box.style.maxHeight='90vh';box.style.overflowY='auto';}
     this._nfDataUrl=null;
@@ -1810,47 +1876,165 @@ class Component extends DCLogic {
   }
 
   _calcEditTotal(){
-    const vals=[...document.querySelectorAll('.edit-srv-val')].map(i=>parseFloat(i.value)||0);
-    const total=vals.reduce((s,v)=>s+v,0);
-    const el=document.getElementById('edit-os-total');
-    if(el)el.textContent=this._fmt(total);
+    try{
+      const vals=[...document.querySelectorAll('.edit-srv-val')].map(i=>this._valorEdicaoOS(i.value||'0','Valor do serviço'));
+      const el=document.getElementById('edit-os-total');
+      if(el)el.value=vals.reduce((s,v)=>s+v,0).toFixed(2);
+    }catch(_){/* Preserve o total enquanto um valor está incompleto; o salvamento valida os campos. */}
   }
 
   async _salvarEdicaoOS(id){
-    const nomes=[...document.querySelectorAll('.edit-srv-nome')].map(i=>i.value.trim());
-    const vals=[...document.querySelectorAll('.edit-srv-val')].map(i=>parseFloat(i.value)||0);
-    const servicos=nomes.map((n,i)=>({nome:n,valor:vals[i]})).filter(s=>s.nome);
-    const total=vals.reduce((s,v)=>s+v,0);
-    const status=document.getElementById('edit-os-status')?.value||'Aguardando';
-    const veiculo=document.getElementById('edit-os-vei')?.value||'';
-    const placa=document.getElementById('edit-os-placa')?.value?.trim().toUpperCase()||'';
-    const data=document.getElementById('edit-os-data')?.value||'';
-    const obs=document.getElementById('edit-os-obs')?.value||'';
-    const mecId=document.getElementById('edit-os-mec')?.value||null;
-    const comPct=parseFloat(document.getElementById('edit-os-com')?.value||15);
-    const mecF=mecId?this.state.funcionarios.find(x=>x.id==mecId):null;
-    const servicoFull=[...servicos];
-    if(mecF)servicoFull.push({mecanico:mecF.nome});
-    servicoFull.push({comissao_pct:comPct});
-    const pecas=this._getPecasList2();
-    const updates={
-      veiculo, placa, status, data,
-      servico:JSON.stringify(servicoFull),
-      valor:total,
-      pecas:pecas.length?JSON.stringify(pecas):null,
-    };
-    const osAtual=this.state.ordens.find(x=>x.id===id);
-    if(status==='Aguardando Pagamento'){ updates.valor_pago=0; updates.status_pagamento='Pendente'; }
-    else if(osAtual && parseFloat(osAtual.valor_pago||0)>total){ updates.valor_pago=total; }
-    if(this._nfDataUrl) updates.nota_fiscal=this._nfDataUrl;
-    if(obs) updates.observacoes=obs;
-    const {error}=await this._db.from('ordens').update(updates).eq('id',id);
-    if(error){alert(this._msgErro(error));return;}
-    document.getElementById('modal-bg').style.display='none';
-    this._toast('OS #'+id+' atualizada com sucesso!');
-    await this._load();
-    const updated=this.state.ordens.find(x=>x.id===id);
-    if(updated) this._modalChecklist(updated);
+    if(this._salvandoEdicaoOS)return;
+    this._salvandoEdicaoOS=true;
+    const button=document.getElementById('edit-os-save');
+    if(button){button.disabled=true;button.textContent='Salvando…';}
+    try{
+      const value=id=>document.getElementById(id)?.value||'';
+      const nomes=[...document.querySelectorAll('.edit-srv-nome')].map(i=>i.value.trim());
+      const vals=[...document.querySelectorAll('.edit-srv-val')].map(i=>this._valorEdicaoOS(i.value||'0','Valor do serviço'));
+      const servicos=nomes.map((nome,i)=>({nome,valor:vals[i]})).filter(s=>s.nome);
+      if(!servicos.length)throw new Error('Informe pelo menos um serviço.');
+      const comPct=Number(value('edit-os-com'));
+      if(!Number.isFinite(comPct)||comPct<0||comPct>100)throw new Error('A comissão deve ficar entre 0 e 100%.');
+      const mecId=value('edit-os-mec');
+      const mecNome=mecId==='legado'?this._parseMec(this._edicaoOSOriginal.servico):(this.state.funcionarios||[]).find(f=>f.id==mecId)?.nome;
+      if(mecNome)servicos.push({mecanico:mecNome});
+      servicos.push({comissao_pct:comPct});
+      const pecas=[...document.querySelectorAll('.edit-peca-row')].map(row=>({nome:row.querySelector('.peca-nome')?.value.trim()||'',loja:row.querySelector('.peca-loja')?.value.trim()||'',valor:this._valorEdicaoOS(row.querySelector('.peca-val')?.value||'0','Valor da peça')})).filter(p=>p.nome||p.loja);
+      const updates={cliente_id:Number(value('edit-os-cli')),veiculo:value('edit-os-vei').trim(),placa:value('edit-os-placa').trim().toUpperCase(),status:value('edit-os-status'),data:value('edit-os-data'),observacoes:value('edit-os-obs').trim(),servico:JSON.stringify(servicos),valor:this._valorEdicaoOS(value('edit-os-total'),'Total da OS'),pecas:pecas.length?JSON.stringify(pecas):null};
+      if(value('edit-os-hora'))updates.hora=value('edit-os-hora');
+      if(document.getElementById('edit-nf-remover')?.checked)updates.nota_fiscal=null;
+      if(this._nfDataUrl)updates.nota_fiscal=this._nfDataUrl;
+      await this._persistirEdicaoOS(id,updates);
+      this._toast('OS #'+id+' atualizada.');
+      this._abrirAtendimento(id);
+    }catch(error){this._erroEdicaoOS('edit-os-error',error);}
+    finally{this._salvandoEdicaoOS=false;if(button){button.disabled=false;button.textContent='Salvar alterações';}}
+  }
+
+  _valorEdicaoOS(value,label){
+    const raw=String(value).trim();
+    const n=Number(raw.includes(',')?raw.replace(/\./g,'').replace(',','.'):raw);
+    if(!raw||!Number.isFinite(n)||n<0||Math.abs(n*100-Math.round(n*100))>0.00001)throw new Error(label+': informe um valor positivo ou zero, com até duas casas decimais.');
+    return Math.round(n*100)/100;
+  }
+  _dataEdicaoOS(value){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(value)||!Number.isFinite(Date.parse(value))||new Date(value).toISOString().slice(0,10)!==value)throw new Error('Informe uma data válida.');
+  }
+  _erroEdicaoOS(id,error){
+    const el=document.getElementById(id);
+    if(el){el.hidden=false;el.textContent=error.message||String(error);el.scrollIntoView({block:'nearest'});}
+    else this._toast(error.message||'Não foi possível salvar.',false);
+  }
+  _statusPagoOS(pago,total){return pago<=0?'Pendente':pago>=total?'Pago':'Parcial';}
+  _mesmoRegistroOS(a,b,keys){return keys.every(k=>JSON.stringify(a?.[k]??null)===JSON.stringify(b?.[k]??null));}
+  async _lerEdicaoOS(id){
+    const [os,receitas]=await Promise.all([this._db.from('ordens').select('*').eq('id',id),this._db.from('faturamentos').select('*').eq('os_id',id)]);
+    if(os.error||receitas.error)throw new Error('Não foi possível carregar a OS e seus pagamentos. Tente novamente.');
+    if(os.data?.length!==1)throw new Error('OS não encontrada ou acesso indisponível.');
+    return {os:os.data[0],receitas:receitas.data||[]};
+  }
+  async _atualizarEdicaoOS(table,before,patch){
+    const guard=table==='ordens'?['updated_at','cliente_id','valor','valor_pago','status','status_pagamento']:['updated_at','os_id','cliente_id','valor','forma','status','data'];
+    let query=this._db.from(table).update({...patch,updated_at:new Date().toISOString()}).eq('id',before.id);
+    for(const k of guard)query=before[k]==null?query.is(k,null):query.eq(k,before[k]);
+    const result=await query.select('*');
+    if(result.error)throw new Error(this._msgErro(result.error));
+    if(result.data?.length!==1)throw new Error('O registro mudou em outra tela. Reabra a OS antes de salvar.');
+    return result.data[0];
+  }
+  async _gravarEdicoesOS(changes){
+    const done=[];
+    try{
+      for(const change of changes){const after=await this._atualizarEdicaoOS(change.table,change.before,change.patch);done.push({...change,after});}
+      return done;
+    }catch(error){
+      let restored=true;
+      for(const change of [...done].reverse()){
+        const original=Object.fromEntries(Object.keys(change.patch).map(k=>[k,change.before[k]??null]));
+        try{await this._atualizarEdicaoOS(change.table,change.after,original);}catch(_){restored=false;}
+      }
+      throw new Error(error.message+(restored?' A edição não foi concluída. Reabra a OS para conferir os dados antes de tentar novamente.':' Parte da correção não pôde ser revertida. Confira esta OS e seus pagamentos antes de continuar.'));
+    }
+  }
+  _estadoEdicoesOS(changes){
+    const patch={};
+    for(const table of ['ordens','faturamentos']){
+      const changed=changes.filter(c=>c.table===table);
+      if(changed.length)patch[table]=(this.state[table]||[]).map(row=>{
+        const data=changed.find(c=>c.after.id===row.id)?.after;
+        return data?{...row,...data,clientes:{nome:(this.state.clientes||[]).find(c=>c.id===data.cliente_id)?.nome||row.clientes?.nome||''}}:row;
+      });
+    }
+    return new Promise(resolve=>this.setState(patch,()=>{this._render();resolve();}));
+  }
+  async _persistirEdicaoOS(id,updates){
+    this._dataEdicaoOS(updates.data);
+    if(!(this.state.clientes||[]).some(c=>c.id===updates.cliente_id))throw new Error('Selecione um cliente cadastrado.');
+    updates.valor=this._valorEdicaoOS(updates.valor,'Total da OS');
+    const {os,receitas}=await this._lerEdicaoOS(id);
+    const original=this._edicaoOSOriginal;
+    const fields=['cliente_id','veiculo','placa','servico','data','hora','valor','status','valor_pago','status_pagamento','observacoes','pecas','nota_fiscal','updated_at'];
+    if(!original||original.id!==id||!this._mesmoRegistroOS(original,os,fields))throw new Error('Esta OS foi atualizada. Reabra a edição para carregar os dados atuais.');
+    const pago=Number(os.valor_pago||0);
+    const recebido=receitas.filter(f=>f.status==='Pago').reduce((sum,f)=>sum+Number(f.valor),0);
+    if(updates.valor<Math.max(pago,recebido))throw new Error('O total não pode ser menor que o valor já recebido. Corrija os pagamentos primeiro.');
+    // Mudar a etapa nunca zera recebimentos. Alterar o total apenas reavalia o saldo.
+    if(updates.valor!==Number(os.valor))updates.status_pagamento=this._statusPagoOS(pago,updates.valor);
+    const changes=receitas.filter(f=>os.cliente_id!==updates.cliente_id&&f.cliente_id!==updates.cliente_id).map(f=>({table:'faturamentos',before:f,patch:{cliente_id:updates.cliente_id}}));
+    changes.push({table:'ordens',before:os,patch:updates});
+    await this._estadoEdicoesOS(await this._gravarEdicoesOS(changes));
+  }
+
+  async _editarPagamentosOS(id){
+    const request=Symbol();this._pagamentoEdicaoRequest=request;
+    this._openModal('<p id="gm-payment-loading" class="gm-os-edit-help">Carregando pagamentos…</p><button type="button" class="gm-os-action gm-os-action-secondary" onclick="window._garcia._closeModal()">Fechar</button>');
+    try{
+      const snapshot=await this._lerEdicaoOS(id);
+      if(this._pagamentoEdicaoRequest!==request||!document.getElementById('gm-payment-loading')||document.getElementById('modal-bg')?.style.display!=='flex')return;
+      this._pagamentosEdicaoOS=snapshot;
+      const {os,receitas}=snapshot,esc=v=>this._osEscape(v);
+      const pago=receitas.filter(f=>f.status==='Pago').reduce((s,f)=>s+Number(f.valor),0);
+      const rows=receitas.map(f=>`<div class="gm-os-payment-row"><div><strong>${esc(this._fmt(f.valor))}</strong> · ${esc(f.forma)}<br>${esc(this._dfmt(f.data))} · ${esc(f.status)}</div><button type="button" class="gm-os-action gm-os-action-secondary" aria-label="Editar pagamento ${Number(f.id)}" onclick="window._garcia._formEditarPagamentoOS(${Number(f.id)})">Editar</button></div>`).join('');
+      this._openModal(`<div class="gm-os-detail-head"><div><span class="gm-os-detail-number">OS #${id}</span><h2>Pagamentos da OS</h2></div><button type="button" class="gm-os-detail-close" aria-label="Fechar pagamentos" onclick="window._garcia._closeModal()">×</button></div><p class="gm-os-edit-help">Total da OS: ${esc(this._fmt(os.valor))} · Recebimentos vinculados: ${esc(this._fmt(pago))}</p>${Math.abs(pago-Number(os.valor_pago||0))>0.005?`<p class="gm-os-edit-error">O valor pago na OS (${esc(this._fmt(os.valor_pago))}) difere dos recebimentos vinculados. Ao salvar uma correção, o saldo desta OS será recalculado pelos lançamentos marcados como pagos.</p>`:''}${rows||'<p class="gm-os-edit-help">Nenhum pagamento vinculado a esta OS.</p>'}<p class="gm-os-edit-help">Corrija valor, data, forma ou situação de cada lançamento. As comissões já pagas aos funcionários devem ser conferidas separadamente.</p><div class="gm-os-detail-actions"><button type="button" class="gm-os-action gm-os-action-secondary" onclick="window._garcia._abrirAtendimento(${id})">Voltar à OS</button>${Number(os.valor_pago||0)<Number(os.valor)?`<button type="button" class="gm-os-action" onclick="window._garcia._modalPagamento(${id},true)">Registrar pagamento</button>`:''}</div>`);
+    }catch(error){if(this._pagamentoEdicaoRequest===request&&document.getElementById('gm-payment-loading')&&document.getElementById('modal-bg')?.style.display==='flex')this._openModal(`<p class="gm-os-edit-error" role="alert">${this._osEscape(error.message)}</p><button type="button" class="gm-os-action gm-os-action-secondary" onclick="window._garcia._abrirAtendimento(${id})">Voltar à OS</button>`);}
+  }
+  _formEditarPagamentoOS(receitaId){
+    const snapshot=this._pagamentosEdicaoOS;
+    const f=snapshot?.receitas.find(f=>f.id===receitaId);if(!f)return;
+    const esc=v=>this._osEscape(v);
+    const options=(values,current)=>[...new Set([...values,current].filter(Boolean))].map(v=>`<option value="${esc(v)}" ${v===current?'selected':''}>${esc(v)}</option>`).join('');
+    this._openModal(`<div class="gm-os-detail-head"><div><span class="gm-os-detail-number">OS #${snapshot.os.id}</span><h2>Editar pagamento</h2></div><button type="button" class="gm-os-detail-close" aria-label="Fechar edição de pagamento" onclick="window._garcia._closeModal()">×</button></div><div class="gm-os-edit-fields"><label>Valor (R$)<input id="edit-pg-valor" type="number" step="0.01" min="0" value="${Number(f.valor).toFixed(2)}"></label><label>Data<input id="edit-pg-data" type="date" value="${esc(f.data)}"></label><label>Forma de pagamento<select id="edit-pg-forma">${options(['Pix','Cartão','Dinheiro'],f.forma)}</select></label><label>Situação<select id="edit-pg-status">${options(['Pago','Pendente'],f.status)}</select></label></div><p class="gm-os-edit-help">Esta correção atualiza o lançamento existente no financeiro e recalcula o valor pago e o saldo da OS. A etapa do atendimento é mantida.</p><div id="edit-pg-error" class="gm-os-edit-error" role="alert" hidden></div><div class="gm-os-detail-actions"><button type="button" class="gm-os-action gm-os-action-secondary" onclick="window._garcia._editarPagamentosOS(${snapshot.os.id})">Cancelar</button><button type="button" id="edit-pg-save" class="gm-os-action" onclick="window._garcia._salvarPagamentoEditadoOS(${receitaId})">Salvar pagamento</button></div>`);
+  }
+  async _salvarPagamentoEditadoOS(receitaId){
+    if(this._salvandoPagamentoEditado)return;
+    this._salvandoPagamentoEditado=true;
+    const button=document.getElementById('edit-pg-save');
+    if(button){button.disabled=true;button.textContent='Salvando…';}
+    try{
+      const value=id=>document.getElementById(id)?.value||'';
+      const id=this._pagamentosEdicaoOS.os.id;
+      await this._persistirPagamentoEditadoOS(receitaId,{valor:this._valorEdicaoOS(value('edit-pg-valor'),'Valor do pagamento'),data:value('edit-pg-data'),forma:value('edit-pg-forma'),status:value('edit-pg-status')});
+      this._toast('Pagamento corrigido e saldo da OS atualizado.');
+      this._abrirAtendimento(id);
+    }catch(error){this._erroEdicaoOS('edit-pg-error',error);}
+    finally{this._salvandoPagamentoEditado=false;if(button){button.disabled=false;button.textContent='Salvar pagamento';}}
+  }
+  async _persistirPagamentoEditadoOS(receitaId,patch){
+    patch.valor=this._valorEdicaoOS(patch.valor,'Valor do pagamento');this._dataEdicaoOS(patch.data);
+    const original=this._pagamentosEdicaoOS;
+    if(!original)throw new Error('Reabra a edição do pagamento.');
+    const {os,receitas}=await this._lerEdicaoOS(original.os.id);
+    const before=receitas.find(f=>f.id===receitaId);
+    const antigo=original.receitas.find(f=>f.id===receitaId);
+    if(!before||!antigo)throw new Error('O pagamento não pertence a esta OS.');
+    if(!['Pix','Cartão','Dinheiro',antigo.forma].includes(patch.forma)||!['Pago','Pendente',antigo.status].includes(patch.status))throw new Error('Selecione forma e situação válidas.');
+    const fields=['id','os_id','cliente_id','valor','forma','data','status','updated_at'];
+    if(!this._mesmoRegistroOS(os,original.os,['valor','valor_pago','cliente_id','status','status_pagamento','updated_at'])||receitas.length!==original.receitas.length||receitas.some(f=>!this._mesmoRegistroOS(f,original.receitas.find(x=>x.id===f.id),fields)))throw new Error('Os pagamentos mudaram em outra tela. Reabra a lista antes de salvar.');
+    const totalPago=Math.round(receitas.reduce((sum,f)=>{const p=f.id===receitaId?{...f,...patch}:f;return sum+(p.status==='Pago'?Number(p.valor):0);},0)*100)/100;
+    if(totalPago>Number(os.valor))throw new Error('Os recebimentos pagos não podem ultrapassar o total da OS. Ajuste o total da OS primeiro.');
+    const changes=[{table:'faturamentos',before,patch:{...patch,cliente_id:os.cliente_id}},{table:'ordens',before:os,patch:{valor_pago:totalPago,status_pagamento:this._statusPagoOS(totalPago,Number(os.valor))}}];
+    await this._estadoEdicoesOS(await this._gravarEdicoesOS(changes));
   }
 
   /* ═══════════════ PIX ═══════════════ */
@@ -2261,7 +2445,8 @@ _Garcia Auto Mecânica — Campos dos Goytacazes RJ_`;
     if(page==='dev'){ this._renderDev(el); return; }
     const now=new Date();
     const curKey=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
-    const fatM=faturamentos.filter(f=>this._mkey(f.data)===curKey);
+    const recebidos=faturamentos.filter(f=>f.status==='Pago');
+    const fatM=recebidos.filter(f=>this._mkey(f.data)===curKey);
     const depM=despesas.filter(d=>this._mkey(d.data)===curKey);
     const rec=fatM.reduce((s,f)=>s+parseFloat(f.valor||0),0);
     const dep=depM.reduce((s,d)=>s+d.valor,0);
@@ -2272,9 +2457,9 @@ _Garcia Auto Mecânica — Campos dos Goytacazes RJ_`;
 
     if(page==='dashboard'){
       const osAb=ordens.filter(o=>o.status!=='Concluída').length;
-      const osRows=ordens.slice(0,6).map(o=>`<tr style="border-bottom:1px solid #F9F9F9;"><td style="${TD}color:#FFC107;font-weight:700;">#${o.id}</td><td style="${TD}color:#374151;font-weight:600;">${o.clientes?.nome||'—'}</td><td style="${TD}color:#9CA3AF;font-size:11px;">${o.veiculo||'—'}</td><td style="${TD}">${this._parseSrv(o.servico)}</td><td style="${TD}text-align:right;font-weight:700;">${this._fmt(o.valor)}</td><td style="padding:10px 16px;text-align:center;"><span style="${this._stStyle(o.status)}">${o.status}</span></td></tr>`).join('');
-      const m6=this._months6();const maxR=Math.max(...m6.map(m=>faturamentos.filter(f=>this._mkey(f.data)===m.key).reduce((s,f)=>s+parseFloat(f.valor||0),0)),1);
-      const bars=m6.map(m=>{const v=faturamentos.filter(f=>this._mkey(f.data)===m.key).reduce((s,f)=>s+parseFloat(f.valor||0),0);const h=Math.max(Math.round(v/maxR*100),v>0?6:2);return`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;"><div style="width:100%;flex:1;display:flex;align-items:flex-end;background:#F9FAFB;border-radius:4px;overflow:hidden;"><div style="width:100%;height:${h}%;background:${m.cur?'#FFC107':'#E5E7EB'};border-radius:4px 4px 0 0;"></div></div><span style="font-size:9px;color:${m.cur?'#FFC107':'#9CA3AF'};font-weight:${m.cur?'700':'400'};">${m.label}</span></div>`;}).join('');
+      const osRows=ordens.slice(0,6).map(o=>`<tr class="gm-os-recent-row" style="border-bottom:1px solid #F9F9F9;" onclick="window._garcia._abrirAtendimento(${Number(o.id)})"><td style="${TD}color:#FFC107;font-weight:700;"><button type="button" class="gm-os-inline-link" aria-label="Abrir OS ${Number(o.id)}" onclick="event.stopPropagation();window._garcia._abrirAtendimento(${Number(o.id)})">#${o.id} ↗</button></td><td style="${TD}color:#374151;font-weight:600;">${o.cliente_id?`<button type="button" class="gm-os-inline-link" onclick="event.stopPropagation();window._garcia._modalHistoricoCliente(${Number(o.cliente_id)})" aria-label="Abrir perfil de ${this._osEscape(o.clientes?.nome||'cliente')}">${this._osEscape(o.clientes?.nome||'—')}</button>`:'—'}</td><td style="${TD}color:#9CA3AF;font-size:11px;">${this._osEscape(o.veiculo||'—')}</td><td style="${TD}">${this._osEscape(this._parseSrv(o.servico))}</td><td style="${TD}text-align:right;font-weight:700;">${this._fmt(o.valor)}</td><td style="padding:10px 16px;text-align:center;"><span style="${this._stStyle(o.status)}">${this._osEscape(o.status)}</span></td></tr>`).join('');
+      const m6=this._months6();const maxR=Math.max(...m6.map(m=>recebidos.filter(f=>this._mkey(f.data)===m.key).reduce((s,f)=>s+parseFloat(f.valor||0),0)),1);
+      const bars=m6.map(m=>{const v=recebidos.filter(f=>this._mkey(f.data)===m.key).reduce((s,f)=>s+parseFloat(f.valor||0),0);const h=Math.max(Math.round(v/maxR*100),v>0?6:2);return`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;"><div style="width:100%;flex:1;display:flex;align-items:flex-end;background:#F9FAFB;border-radius:4px;overflow:hidden;"><div style="width:100%;height:${h}%;background:${m.cur?'#FFC107':'#E5E7EB'};border-radius:4px 4px 0 0;"></div></div><span style="font-size:9px;color:${m.cur?'#FFC107':'#9CA3AF'};font-weight:${m.cur?'700':'400'};">${m.label}</span></div>`;}).join('');
       const pix=fatM.filter(f=>f.forma==='Pix').reduce((s,f)=>s+parseFloat(f.valor||0),0);
       const car=fatM.filter(f=>f.forma==='Cartão').reduce((s,f)=>s+parseFloat(f.valor||0),0);
       const din=fatM.filter(f=>f.forma==='Dinheiro').reduce((s,f)=>s+parseFloat(f.valor||0),0);
@@ -2314,7 +2499,7 @@ _Garcia Auto Mecânica — Campos dos Goytacazes RJ_`;
     else if(page==='clientes'){
       const rows=clientes.map(c=>{
         const cOs=ordens.filter(o=>o.cliente_id===c.id);
-        const cFat=faturamentos.filter(f=>f.cliente_id===c.id);
+        const cFat=recebidos.filter(f=>f.cliente_id===c.id);
         const totalGasto=cFat.reduce((s,f)=>s+parseFloat(f.valor||0),0);
         const obs=this._getObs(c.id);
         const devido=this._devidoCliente(c.id);
@@ -2493,15 +2678,15 @@ _Garcia Auto Mecânica — Campos dos Goytacazes RJ_`;
 
     else if(page==='financeiro'){
       const m6=this._months6();
-      const maxF=Math.max(...m6.map(m=>{const r=faturamentos.filter(f=>this._mkey(f.data)===m.key).reduce((s,f)=>s+parseFloat(f.valor||0),0);const d=despesas.filter(d=>this._mkey(d.data)===m.key).reduce((s,d)=>s+d.valor,0);return Math.max(r,d);}),1);
+      const maxF=Math.max(...m6.map(m=>{const r=recebidos.filter(f=>this._mkey(f.data)===m.key).reduce((s,f)=>s+parseFloat(f.valor||0),0);const d=despesas.filter(d=>this._mkey(d.data)===m.key).reduce((s,d)=>s+d.valor,0);return Math.max(r,d);}),1);
       const bars=m6.map(m=>{
-        const r=faturamentos.filter(f=>this._mkey(f.data)===m.key).reduce((s,f)=>s+parseFloat(f.valor||0),0);
+        const r=recebidos.filter(f=>this._mkey(f.data)===m.key).reduce((s,f)=>s+parseFloat(f.valor||0),0);
         const d=despesas.filter(dx=>this._mkey(dx.data)===m.key).reduce((s,dx)=>s+dx.valor,0);
         const rh=Math.max(Math.round(r/maxF*100),r>0?5:2);const dh=Math.max(Math.round(d/maxF*100),d>0?5:2);
         return`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;"><div style="width:100%;flex:1;display:flex;align-items:flex-end;gap:3px;"><div style="flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;"><div style="width:100%;height:${rh}%;background:#10B981;border-radius:3px 3px 0 0;"></div></div><div style="flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;"><div style="width:100%;height:${dh}%;background:#EF4444;border-radius:3px 3px 0 0;"></div></div></div><span style="font-size:9px;color:${m.cur?'#FFC107':'#9CA3AF'};font-weight:${m.cur?'700':'400'};">${m.label}</span></div>`;
       }).join('');
       const tableRows=[...m6].reverse().map(m=>{
-        const r=faturamentos.filter(f=>this._mkey(f.data)===m.key).reduce((s,f)=>s+parseFloat(f.valor||0),0);
+        const r=recebidos.filter(f=>this._mkey(f.data)===m.key).reduce((s,f)=>s+parseFloat(f.valor||0),0);
         const d=despesas.filter(dx=>this._mkey(dx.data)===m.key).reduce((s,dx)=>s+dx.valor,0);
         const l=r-d;const mar=r>0?Math.round(l/r*100):0;
         return`<tr style="border-bottom:1px solid #F9F9F9;"><td style="${TD}font-weight:600;">${m.label} ${m.key.split('-')[0]}</td><td style="${TD}color:#10B981;font-weight:700;text-align:right;">${this._fmt(r)}</td><td style="${TD}color:#EF4444;font-weight:600;text-align:right;">${this._fmt(d)}</td><td style="${TD}text-align:right;"><span style="font-weight:700;color:${l>=0?'#10B981':'#EF4444'};">${this._fmt(l)}</span></td><td style="${TD}color:#9CA3AF;font-size:11px;text-align:right;">${mar}%</td></tr>`;
@@ -2512,10 +2697,10 @@ _Garcia Auto Mecânica — Campos dos Goytacazes RJ_`;
       const maiorTicket=[...srvStats].filter(s=>s.count>=1).sort((a,b)=>b.ticket-a.ticket)[0];
       const ticketMedioOS=ordens.length?ordens.reduce((s,o)=>s+parseFloat(o.valor||0),0)/ordens.length:0;
       const formaCount={};
-      faturamentos.forEach(f=>{ const k=f.forma||'—'; formaCount[k]=(formaCount[k]||0)+parseFloat(f.valor||0); });
+      recebidos.forEach(f=>{ const k=f.forma||'—'; formaCount[k]=(formaCount[k]||0)+parseFloat(f.valor||0); });
       const formaTop=Object.entries(formaCount).sort((a,b)=>b[1]-a[1])[0];
       const clienteRec={};
-      faturamentos.forEach(f=>{ if(!f.cliente_id)return; clienteRec[f.cliente_id]=(clienteRec[f.cliente_id]||0)+parseFloat(f.valor||0); });
+      recebidos.forEach(f=>{ if(!f.cliente_id)return; clienteRec[f.cliente_id]=(clienteRec[f.cliente_id]||0)+parseFloat(f.valor||0); });
       const topClientes=Object.entries(clienteRec).map(([cid,total])=>({nome:clientes.find(c=>c.id==cid)?.nome||'—',total})).sort((a,b)=>b.total-a.total).slice(0,5);
       const insightCard=(icon,label,val,sub)=>`<div style="background:#fff;border-radius:12px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.07);display:flex;align-items:flex-start;gap:12px;min-width:0;overflow:hidden;"><div style="width:42px;height:42px;background:#FFFBEB;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">${icon}</div><div style="min-width:0;flex:1;overflow:hidden;"><div style="font-size:9px;font-weight:700;color:#9CA3AF;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">${label}</div><div title="${String(val).replace(/"/g,'&quot;')}" style="font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;color:#111;line-height:1.3;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${val}</div><div style="font-size:10px;color:#9CA3AF;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${sub}</div></div></div>`;
       const topClientesRows=topClientes.map((c,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;${i<topClientes.length-1?'border-bottom:1px solid #F9F9F9;':''}"><div style="display:flex;align-items:center;gap:10px;"><div style="width:22px;height:22px;background:#FFFBEB;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#92400E;">${i+1}</div><span style="font-size:12px;font-weight:600;color:#374151;">${c.nome}</span></div><span style="font-size:12px;font-weight:700;color:#10B981;">${this._fmt(c.total)}</span></div>`).join('')||'<div style="text-align:center;color:#9CA3AF;font-size:12px;padding:16px;">Sem receitas registradas ainda</div>';
@@ -2568,9 +2753,9 @@ _Garcia Auto Mecânica — Campos dos Goytacazes RJ_`;
       const depCat=this._despesasPorCategoria();
       const totalDepAll=depCat.reduce((s,d)=>s+d.total,0)||1;
       const m12=this._monthsN(12);
-      const maxF12=Math.max(...m12.map(m=>{const r=faturamentos.filter(f=>this._mkey(f.data)===m.key).reduce((s,f)=>s+parseFloat(f.valor||0),0);const d=despesas.filter(dx=>this._mkey(dx.data)===m.key).reduce((s,dx)=>s+dx.valor,0);return Math.max(r,d);}),1);
+      const maxF12=Math.max(...m12.map(m=>{const r=recebidos.filter(f=>this._mkey(f.data)===m.key).reduce((s,f)=>s+parseFloat(f.valor||0),0);const d=despesas.filter(dx=>this._mkey(dx.data)===m.key).reduce((s,dx)=>s+dx.valor,0);return Math.max(r,d);}),1);
       const bars12=m12.map(m=>{
-        const r=faturamentos.filter(f=>this._mkey(f.data)===m.key).reduce((s,f)=>s+parseFloat(f.valor||0),0);
+        const r=recebidos.filter(f=>this._mkey(f.data)===m.key).reduce((s,f)=>s+parseFloat(f.valor||0),0);
         const d=despesas.filter(dx=>this._mkey(dx.data)===m.key).reduce((s,dx)=>s+dx.valor,0);
         const rh=Math.max(Math.round(r/maxF12*100),r>0?5:2);const dh=Math.max(Math.round(d/maxF12*100),d>0?5:2);
         return`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;min-width:0;"><div style="width:100%;flex:1;display:flex;align-items:flex-end;gap:2px;"><div style="flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;"><div style="width:100%;height:${rh}%;background:#10B981;border-radius:3px 3px 0 0;"></div></div><div style="flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;"><div style="width:100%;height:${dh}%;background:#EF4444;border-radius:3px 3px 0 0;"></div></div></div><span style="font-size:8px;color:${m.cur?'#FFC107':'#9CA3AF'};font-weight:${m.cur?'700':'400'};">${m.label}</span></div>`;
@@ -2999,7 +3184,7 @@ _Garcia Auto Mecânica — Campos dos Goytacazes RJ_`;
     if(!c)return;
     const cOs=ordens.filter(o=>o.cliente_id===id);
     const cFat=faturamentos.filter(f=>f.cliente_id===id);
-    const totalGasto=cFat.reduce((s,f)=>s+parseFloat(f.valor||0),0);
+    const totalGasto=cFat.filter(f=>f.status==='Pago').reduce((s,f)=>s+parseFloat(f.valor||0),0);
     const obs=this._getObs(id);
     const devidoTotal=this._devidoCliente(id);
     const revisoes=this._revisoesCliente(id);
@@ -3238,9 +3423,10 @@ _Garcia Auto Mecânica — Campos dos Goytacazes RJ_`;
     }).join('');
     const meses=`<option value="all" ${mes==='all'?'selected':''}>Todos os meses</option>`+this._monthOptions().map(m=>`<option value="${m.key}" ${m.key===mes?'selected':''}>${m.label}</option>`).join('');
     const periodos=[['todos','Todos'],['hoje','Hoje'],['semana','Últimos 7 dias'],['q15','Últimos 15 dias']].map(([key,label])=>`<button type="button" class="gm-os-period${periodo===key?' active':''}" aria-pressed="${periodo===key}" onclick="window._garcia.setOSPeriodFilter('${key}')">${label}</button>`).join('');
+    const compacta=this._osCompacta===undefined?(typeof localStorage!=='undefined'&&localStorage.getItem('gm_os_compacta')==='1'):this._osCompacta;
     el.innerHTML=`<div class="gm-os-page" style="animation:fadeIn .25s ease;">
-      <section class="gm-os-flow-panel" aria-label="Fluxo de atendimento">
-        <div class="gm-os-section-head"><div><h2>Fluxo de atendimento</h2><p>Clique para abrir ou arraste um card para mudar de etapa.</p></div><span class="gm-os-total">${abertas.length} ${abertas.length===1?'OS aberta':'OS abertas'}</span></div>
+      <section class="gm-os-flow-panel${compacta?' gm-os-compacta':''}" aria-label="Fluxo de atendimento">
+        <div class="gm-os-section-head"><div><h2>Fluxo de atendimento</h2><p>Clique para abrir ou arraste um card para mudar de etapa.</p></div><div class="gm-os-view-actions"><button type="button" class="gm-os-view-toggle" aria-pressed="${compacta}" onclick="window._garcia._alternarVistaOS()">${compacta?'Tamanho normal':'− Visão compacta'}</button><span class="gm-os-total">${abertas.length} ${abertas.length===1?'OS aberta':'OS abertas'}</span></div></div>
         <div class="gm-os-flow-scroll"><div class="gm-os-flow">${colunas}</div></div>
       </section>
       <section class="gm-os-history-panel" aria-label="Histórico de ordens concluídas">
@@ -3264,6 +3450,14 @@ _Garcia Auto Mecânica — Campos dos Goytacazes RJ_`;
     });
     const empty=document.getElementById('gm-os-history-empty');
     if(empty)empty.hidden=shown>0;
+  }
+  _alternarVistaOS(){
+    this._osCompacta=!(this._osCompacta===undefined?(typeof localStorage!=='undefined'&&localStorage.getItem('gm_os_compacta')==='1'):this._osCompacta);
+    if(typeof localStorage!=='undefined')localStorage.setItem('gm_os_compacta',this._osCompacta?'1':'0');
+    const panel=document.querySelector('.gm-os-flow-panel');
+    panel?.classList.toggle('gm-os-compacta',this._osCompacta);
+    const button=panel?.querySelector('.gm-os-view-toggle');
+    if(button){button.textContent=this._osCompacta?'Tamanho normal':'− Visão compacta';button.setAttribute('aria-pressed',String(this._osCompacta));}
   }
   _clicarCardOS(id){
     if(Date.now()<(this._osIgnorarCliqueAte||0))return;
@@ -3351,6 +3545,7 @@ _Garcia Auto Mecânica — Campos dos Goytacazes RJ_`;
       <div class="gm-os-detail-total"><span>Valor da OS</span><strong>${esc(this._fmt(o.valor))}</strong></div>
       ${etapaAtual>=0?`<div class="gm-os-detail-actions gm-os-stage-actions"><button type="button" class="gm-os-action gm-os-action-secondary" ${etapaAtual===0?'disabled':''} onclick="window._garcia._avancarOSEtapa(${Number(o.id)},-1)">← Voltar etapa</button><button type="button" class="gm-os-action" ${etapaAtual===etapas.length-1?'disabled':''} onclick="window._garcia._avancarOSEtapa(${Number(o.id)},1)">Avançar etapa →</button></div>`:''}
       <div class="gm-os-detail-actions">${clienteAction}<button type="button" class="gm-os-action" onclick="window._garcia._editarOS(${Number(o.id)})">Editar OS e status</button></div>
+      <div class="gm-os-detail-actions gm-os-detail-more"><button type="button" class="gm-os-action gm-os-action-secondary" onclick="window._garcia._editarPagamentosOS(${Number(o.id)})">Editar pagamentos</button></div>
       <div class="gm-os-detail-actions gm-os-detail-more">
         <button type="button" class="gm-os-action gm-os-action-secondary" onclick="window._garcia._modalOrcamento(${Number(o.id)})">Gerar orçamento</button>
         ${!pago?`<button type="button" class="gm-os-action gm-os-action-secondary" onclick="window._garcia._modalPIX(${Number(o.id)})">Cobrar via PIX</button>`:''}
@@ -3365,8 +3560,15 @@ _Garcia Auto Mecânica — Campos dos Goytacazes RJ_`;
   setOSMonthFilter(f){ this.setState({osMonthFilter:f},()=>this._render()); }
   setRecFilter(f){ this.setState({recFilter:f},()=>this._render()); }
   setDepFilter(f){ this.setState({depFilter:f},()=>this._render()); }
-  goOS(){ this.setState({page:'os'},()=>this._render()); }
-  goTo(p){ this.setState({page:p},()=>this._render()); }
+  goOS(){ this.goTo('os'); }
+  goTo(p){
+    const changed=this.state.page!==p;
+    this.setState({page:p},()=>{
+      this._render();
+      if(changed){const main=document.getElementById('main-content');if(main)main.scrollTop=0;}
+    });
+    this._toggleSidebar(false);
+  }
 
   _toggleSidebar(open){
     const sb=document.getElementById('gm-sidebar');
@@ -3375,6 +3577,12 @@ _Garcia Auto Mecânica — Campos dos Goytacazes RJ_`;
     const shouldOpen = open!==undefined ? open : !sb.classList.contains('gm-open');
     sb.classList.toggle('gm-open',shouldOpen);
     ov.classList.toggle('gm-open',shouldOpen);
+    document.getElementById('gm-hamburger')?.setAttribute('aria-expanded',String(shouldOpen));
+    sb.inert=window.matchMedia('(max-width:860px)').matches&&!shouldOpen;
+    if(!this._gmSidebarResize){
+      this._gmSidebarResize=()=>{const sidebar=document.getElementById('gm-sidebar');if(sidebar){const mobile=window.matchMedia('(max-width:860px)').matches;sidebar.inert=mobile&&!sidebar.classList.contains('gm-open');}};
+      window.addEventListener('resize',this._gmSidebarResize);
+    }
   }
 
   /* ══════════ IA ══════════ */
@@ -3797,7 +4005,7 @@ _Garcia Auto Mecânica — Campos dos Goytacazes RJ_`;
     const {loggedIn,loginErr,page,ordens,clientes,connected,osFilter,recomendacoesIA}=this.state;
     const recomPend=recomendacoesIA.filter(r=>!r.lida).length;
     const nFalhas=this._falhas().length;
-    const na=(p)=>({s:`display:flex;align-items:center;gap:10px;padding:9px 12px;${page===p?'background:rgba(255,193,7,.08);border-radius:8px;border-left:3px solid #FFC107;':'border-radius:8px;'}cursor:pointer;`,t:`font-size:${page===p?'13':'12'}px;font-weight:${page===p?'700':'500'};color:${page===p?'#FFC107':'#777'};`});
+    const na=(p)=>({s:`display:flex;align-items:center;gap:10px;min-height:44px;width:100%;text-align:left;font:inherit;border:0;padding:9px 12px;${page===p?'background:rgba(255,193,7,.08);border-radius:8px;border-left:3px solid #FFC107;':'background:transparent;border-radius:8px;'}cursor:pointer;`,t:`font-size:${page===p?'13':'12'}px;font-weight:${page===p?'700':'500'};color:${page===p?'#FFC107':'#777'};`,current:page===p?'page':'false'});
     const pages={dashboard:{title:'Dashboard',sub:'Visão geral da oficina',btn:'+ Nova OS',action:()=>this._modalOS()},os:{title:'Ordens de Serviço',sub:ordens.filter(o=>o.status!=='Concluída').length+' em atendimento',btn:'+ Nova OS',action:()=>this._modalOS()},clientes:{title:'Clientes',sub:clientes.length+' cadastrados',btn:'+ Novo Cliente',action:()=>this._modalCli()},receitas:{title:'Receitas',sub:'Faturamentos registrados',btn:'+ Nova Receita',action:()=>this._modalRec()},despesas:{title:'Despesas',sub:'Lançamentos do período',btn:'+ Nova Despesa',action:()=>this._modalDep()},financeiro:{title:'Financeiro',sub:'Análise financeira completa',btn:'+ Nova Despesa',action:()=>this._modalDep()},'financeiro-detalhes':{title:'Financeiro',sub:'Detalhes e rankings completos',btn:'',action:()=>{}},funcionarios:{title:'Funcionários',sub:this.state.funcionarios.length+' cadastrados',btn:'+ Novo Funcionário',action:()=>this._modalFunc()},configuracoes:{title:'Configurações',sub:'Ajustes e cadastros da plataforma',btn:'',action:()=>{}},dev:{title:'Dashboard DEV',sub:'Métricas da plataforma · visível só para o desenvolvedor',btn:'',action:()=>{}}};
     const pg=pages[page]||pages.dashboard;
     const osAb=ordens.filter(o=>o.status!=='Concluída').length;
@@ -3812,7 +4020,7 @@ _Garcia Auto Mecânica — Campos dos Goytacazes RJ_`;
       funcionarios:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${page==='funcionarios'?'#FFC107':'#9CA3AF'}" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>`,
       configuracoes:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${page==='configuracoes'?'#FFC107':'#9CA3AF'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`,
     };
-    const goTo=(p)=>{ this.setState({page:p},()=>this._render()); this._toggleSidebar(false); };
+    const goTo=(p)=>this.goTo(p);
     const navItems=[
       {...na('dashboard'),label:'Dashboard',badge:false,badgeVal:'',iconEl:ni(icons.dashboard,page==='dashboard'),go:()=>goTo('dashboard')},
       {...na('os'),label:'Ordens de Serviço',badge:osAb>0,badgeVal:osAb,iconEl:ni(icons.os,page==='os'),go:()=>goTo('os')},
